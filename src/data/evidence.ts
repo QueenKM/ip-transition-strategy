@@ -1,5 +1,9 @@
 import type { EvidenceItem } from '../models/strategy'
 import { evidenceCheckedOn, lecture3CheckedOn } from './sources'
+import { ip2025Evidence } from './submissions/ip-2025-evidence'
+import { lectureEvidence } from './submissions/lecture-updates'
+import { w1Evidence } from './submissions/w1-regulatory-evidence'
+import { w4Evidence } from './submissions/w4-distribution-evidence'
 
 const documented = {
   status: 'Available',
@@ -320,4 +324,8 @@ export const evidence: readonly EvidenceItem[] = [
     inputRequestIds: ['ws5-input', 'ws7-input'],
     impactOfGap: 'The prototype uses isolated simulated service events until validated interfaces are available.',
   },
+  ...lectureEvidence,
+  ...w1Evidence,
+  ...w4Evidence,
+  ...ip2025Evidence,
 ]

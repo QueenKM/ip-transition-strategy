@@ -93,9 +93,11 @@ export const w3 = defineWorkstream({
       id: "feedstocks",
       title: "Alternative feedstocks",
       description: "Screen feedstock quality, unit fit, traceability and supply.",
-      publicContext: "Company-reported co-processing provides historical context.",
+      publicContext: "IP reports processing approximately 100,200 tonnes of bio-derived feedstock in 2025. Lecture 4 compares refinery conversion routes and the feedstock and fuel specifications that constrain them.",
       evidenceIds: [
-        "E06"
+        "E06",
+        "ip-2025-biofuel-supply",
+        "E-L4-FUELS"
       ],
       affectedRecords: [
         {
@@ -116,10 +118,14 @@ export const w3 = defineWorkstream({
       id: "biofuels",
       title: "Biofuels",
       description: "Assess qualifying output, destination channels and certification.",
-      publicContext: "Reported commercial channels and European rules provide starting context.",
+      publicContext: "IP reports a mix of internally processed and procured biofuels. Lecture 4 compares production routes, and the legal references detail pathway-specific eligibility and traceability.",
       evidenceIds: [
         "E02",
-        "E06"
+        "E06",
+        "ip-2025-biofuel-supply",
+        "E-L4-FUELS",
+        "w1-public-biofuel-eligibility",
+        "w1-public-traceability"
       ],
       affectedRecords: [
         {
@@ -168,9 +174,11 @@ export const w3 = defineWorkstream({
       id: "e-fuels",
       title: "E-fuels",
       description: "Assess feedstock, synthesis, power, demand and certification.",
-      publicContext: "The regulatory register records separate aviation and maritime requirements.",
+      publicContext: "Lecture 4 distinguishes bio-based from synthetic SAF, the inputs a synthetic route needs, and how aviation and maritime use cases differ.",
       evidenceIds: [
-        "E03"
+        "E03",
+        "E-L4-FUELS",
+        "E-L4-CHANNELS"
       ],
       affectedRecords: [
         {

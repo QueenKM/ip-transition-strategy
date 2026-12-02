@@ -28,7 +28,7 @@ export function WorkstreamDirectory({ items }: { items: readonly TeamContributio
               <h3>{item.title}</h3>
               <dl className={styles.cardReadiness}>
                 <div><dt>Input readiness</dt><dd>{item.validated ? 'Validated' : item.inputReceived ? 'In review' : item.frameworkAvailable ? 'Framework available' : 'Awaiting input'}</dd></div>
-                <div><dt>Evidence readiness</dt><dd>{item.validated ? 'Cited team evidence' : item.frameworkAvailable ? 'Case inputs pending' : 'No data'}</dd></div>
+                <div><dt>Evidence readiness</dt><dd>{item.validated ? 'Cited team evidence' : item.inputReceived ? 'Draft in review' : item.frameworkAvailable ? 'Case inputs pending' : 'No data'}</dd></div>
               </dl>
               <Link className={styles.directoryLink} to={workstreamPath(item.workstream)} aria-label={`Open section W${item.workstream}: ${item.title}`}>
                 Open section <ArrowUpRight size={15} aria-hidden="true" />

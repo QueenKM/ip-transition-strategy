@@ -66,6 +66,9 @@ function LeadSource({ reference }: { reference: SourceRef | undefined }) {
 function KpiCard({ item, onNavigate }: { item: KPI; onNavigate: () => void }) {
   const period = item.current.value === null ? null : item.current.period
   const lastUpdated = item.current.value === null ? null : item.current.lastUpdated
+  const comparativePeriod = item.baseline.value === null ? null : item.baseline.period
+  const targetPeriod = item.target.value === null ? null : item.target.period
+  const historical = item.status === 'Historical reference'
   const inputRequestIds = [item.current, item.baseline, item.target].flatMap(
     (datum) => datum.value === null ? datum.inputRequestIds : [],
   )
@@ -78,15 +81,15 @@ function KpiCard({ item, onNavigate }: { item: KPI; onNavigate: () => void }) {
       </div>
       <p>{item.definition}</p>
       <dl className={styles.measurements}>
-        <div className={styles.primaryMeasurement}><dt>Current value</dt><dd><DatumValue datum={item.current} unit={item.unit} /></dd></div>
-        <div><dt>Baseline</dt><dd><DatumValue datum={item.baseline} unit={item.unit} /></dd></div>
-        <div><dt>Target</dt><dd><DatumValue datum={item.target} unit={item.unit} /></dd></div>
+        <div className={styles.primaryMeasurement}><dt>{historical ? `Reported ${period ?? 'value'}` : 'Current value'}</dt><dd><DatumValue datum={item.current} unit={item.unit} /></dd></div>
+        <div><dt>{historical ? comparativePeriod ?? 'Comparative reference' : 'Baseline'}</dt><dd><DatumValue datum={item.baseline} unit={item.unit} /></dd></div>
+        <div><dt>{historical && targetPeriod ? `Reported plan ${targetPeriod}` : 'Target'}</dt><dd><DatumValue datum={item.target} unit={item.unit} /></dd></div>
       </dl>
       <div className={styles.provenanceBlock}>
         <h3><FileCheck size={16} aria-hidden="true" /> Measurement source</h3>
         <p>{item.expectedDataSource}</p>
         <div>
-          <p className={styles.provenanceLabel}>Current value provenance</p>
+          <p className={styles.provenanceLabel}>{historical ? 'Reported value provenance' : 'Current value provenance'}</p>
           <ProvenanceLinks ids={item.current.value === null ? [] : item.current.evidenceIds} onNavigate={onNavigate} />
         </div>
         {inputRequestIds.length > 0 && (
@@ -114,7 +117,7 @@ function KpiCard({ item, onNavigate }: { item: KPI; onNavigate: () => void }) {
 }
 
 function TeamCard({ item, onNavigate }: { item: TeamContribution; onNavigate: () => void }) {
-  const openRequests = item.requests.filter((request) => request.status === 'Missing')
+  const openRequests = item.requests.filter((request) => request.status !== 'Validated')
   const receivedRequests = item.requests.filter((request) => request.status !== 'Missing')
 
   return (
@@ -195,7 +198,10 @@ export default function EvidenceDashboardPage() {
   )).sort((left, right) => Number(right.current.evidenceType === 'VERIFIED FACT')
     - Number(left.current.evidenceType === 'VERIFIED FACT'))
   const visibleEvidence = evidence.filter((item) => matches(
-    item.id, [item.id, item.title, item.description, item.scope], item.evidenceType,
+    item.id, [item.id, item.title, item.description, item.scope, item.reportingPeriod ?? '', ...item.source.flatMap((reference) => {
+      const source = sources.find(({ id }) => id === reference.sourceId)
+      return source ? [source.title, source.fileName ?? '', source.publisher, reference.locator ?? ''] : []
+    })], item.evidenceType,
   ))
   const visibleTeams = teamContributions.filter((item) => matches(
     item.id, [item.title, item.description, `Workstream ${item.workstream}`], item.evidenceType,
@@ -234,7 +240,7 @@ export default function EvidenceDashboardPage() {
               <span>Find a record</span>
               <span className={styles.searchInput}>
                 <Search size={18} aria-hidden="true" />
-                <input value={search} onChange={(event) => setSearch(event.target.value)} type="search" placeholder="Search records" />
+                <input value={search} onChange={(event) => setSearch(event.target.value)} type="search" placeholder={activeTab === 'evidence' ? 'Search records or source names' : 'Search records'} />
               </span>
             </label>
             <label>

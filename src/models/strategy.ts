@@ -248,6 +248,7 @@ export interface TeamContribution extends RecordMeta<'Awaiting submission' | 'In
   lastValidated: DateStamp | null
   frameworkAvailable: boolean
   summary: string
+  submissionSummary: string | null
   keyFindings: readonly string[]
   recommendations: readonly string[]
   sources: readonly SourceRef[]

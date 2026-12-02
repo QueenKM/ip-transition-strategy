@@ -68,6 +68,7 @@ export function defineWorkstream(seed: WorkstreamSeed): TeamContribution {
     title,
     description: seed.requirement,
     summary: validated ? submission?.summary ?? seed.summary : seed.summary,
+    submissionSummary: submission?.summary ?? null,
     status: validated ? 'Reviewed' : inputReceived ? 'Received' : framework ? 'In development' : 'Awaiting submission',
     evidenceType: inputReceived ? 'TEAM INPUT' : framework ? 'STRATEGIC RECOMMENDATION' : 'NO DATA',
     source: [...(framework?.sources ?? []), ...(submission?.sources ?? [])],
@@ -87,7 +88,7 @@ export function defineWorkstream(seed: WorkstreamSeed): TeamContribution {
     recommendations: submission?.recommendations ?? [],
     missingData: seed.missingData ?? [
       ...topics.filter((topic) => !validated || topic.finding === null).map((topic) => topic.title),
-      ...metrics.filter((metric) => !validated || metric.value.value === null).map((metric) => metric.title),
+      ...metrics.filter(({ value }) => value.value === null || (!validated && value.evidenceType !== 'VERIFIED FACT')).map((metric) => metric.title),
     ],
     affectedInitiatives: affectedIds('initiative'),
     affectedTechnologies: affectedIds('technology'),

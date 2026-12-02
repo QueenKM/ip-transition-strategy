@@ -22,10 +22,12 @@ export const w5 = defineWorkstream({
       id: "ev",
       title: "EV charging",
       description: "Assess public charging format and site selection.",
-      publicContext: "Public evidence covers IP’s reported footprint and applicable infrastructure rules.",
+      publicContext: "The FY2025 report separates IPlanet sites from charging points. Lecture 4 relates AC and DC charging design to vehicle acceptance power, dwell time and connection requirements.",
       evidenceIds: [
         "E03",
-        "E08"
+        "E08",
+        "ip-2025-iplanet-footprint",
+        "E-L4-CHARGING"
       ],
       affectedRecords: [
         {
@@ -46,10 +48,12 @@ export const w5 = defineWorkstream({
       id: "fleet-charge",
       title: "Fleet charging",
       description: "Assess duty cycles, depot dwell and corridor requirements.",
-      publicContext: "Lecture context describes flexibility and grid constraints.",
+      publicContext: "Lectures 2 and 4 frame depot charging around duty cycle, dwell time, grid and tariff constraints, and load management.",
       evidenceIds: [
         "E13",
-        "E14"
+        "E14",
+        "E-L4-CHARGING",
+        "E-L4-TCO"
       ],
       affectedRecords: [
         {
@@ -70,9 +74,12 @@ export const w5 = defineWorkstream({
       id: "fuels",
       title: "Lower-carbon fuels",
       description: "Assess compatible fleets, fuel supply and site readiness.",
-      publicContext: "IP discloses XTL-HVO and other specific product channels.",
+      publicContext: "IP discloses XTL-HVO and other product channels. Lecture 4 separates compatibility and handling requirements by fuel and compares aviation and maritime routes to market.",
       evidenceIds: [
-        "E06"
+        "E06",
+        "ip-2025-biofuel-supply",
+        "E-L4-FUELS",
+        "E-L4-CHANNELS"
       ],
       affectedRecords: [
         {

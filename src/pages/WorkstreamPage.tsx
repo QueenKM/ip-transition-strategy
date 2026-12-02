@@ -9,7 +9,7 @@ import { WorkstreamStatus } from '../components/strategy/WorkstreamDirectory'
 import styles from '../components/strategy/Workstreams.module.css'
 import { evidence } from '../data/evidence'
 import { workstreams } from '../data/workstreams'
-import type { TeamContribution, WorkstreamTopic } from '../models/strategy'
+import type { EvidenceItem, TeamContribution, WorkstreamTopic } from '../models/strategy'
 import NotFoundPage from './NotFoundPage'
 
 const frameworkLinks = [
@@ -30,8 +30,25 @@ const linkedViews: Readonly<Record<string, string>> = {
   [routes.journey]: 'Fleet and customer journey', [routes.governance]: 'Governance', [routes.about]: 'About the prototype',
 }
 
+function ContextLinks({ records, showType = false }: { records: readonly EvidenceItem[]; showType?: boolean }) {
+  return (
+    <ul className={styles.contextLinks}>
+      {records.map((item) => (
+        <li key={item.id}>
+          <Link to={`${routes.evidence}?tab=evidence&focus=${encodeURIComponent(item.id)}`}>
+            <span>{item.id}</span> {item.title}
+            {showType && <EvidenceBadge type={item.evidenceType} />}
+          </Link>
+        </li>
+      ))}
+    </ul>
+  )
+}
+
 function PublicContext({ ids }: { ids: readonly string[] }) {
-  const verified = evidence.filter((item) => ids.includes(item.id) && item.evidenceType === 'VERIFIED FACT')
+  const records = evidence.filter((item) => ids.includes(item.id))
+  const verified = records.filter((item) => item.evidenceType === 'VERIFIED FACT')
+  const supporting = records.filter((item) => item.evidenceType !== 'VERIFIED FACT')
   return (
     <article className={styles.contextPanel}>
       <div className={styles.contextTitle}>
@@ -40,30 +57,29 @@ function PublicContext({ ids }: { ids: readonly string[] }) {
       </div>
       {verified.length > 0 ? (
         <>
-        <ul className={styles.contextLinks}>
-          {verified.slice(0, 4).map((item) => (
-            <li key={item.id}>
-              <Link to={`${routes.evidence}?tab=evidence&focus=${item.id}`}><span>{item.id}</span> {item.title}</Link>
-            </li>
-          ))}
-        </ul>
-        {verified.length > 4 && (
-          <details className={styles.inputDetails}>
-            <summary>More public and lecture references <ChevronDown size={16} aria-hidden="true" /></summary>
-            <ul className={styles.contextLinks}>
-              {verified.slice(4).map((item) => (
-                <li key={item.id}><Link to={`${routes.evidence}?tab=evidence&focus=${item.id}`}><span>{item.id}</span> {item.title}</Link></li>
-              ))}
-            </ul>
-          </details>
-        )}
+          <ContextLinks records={verified.slice(0, 4)} />
+          {verified.length > 4 && (
+            <details className={styles.inputDetails}>
+              <summary>More public and lecture references <ChevronDown size={16} aria-hidden="true" /></summary>
+              <ContextLinks records={verified.slice(4)} />
+            </details>
+          )}
         </>
       ) : <p className="muted">No data</p>}
+      {supporting.length > 0 && (
+        <details className={styles.inputDetails}>
+          <summary>Supporting notes and examples <ChevronDown size={16} aria-hidden="true" /></summary>
+          <ContextLinks records={supporting} showType />
+        </details>
+      )}
     </article>
   )
 }
 
-function AssessmentCard({ topic, showPlan, validated }: { topic: WorkstreamTopic; showPlan: boolean; validated: boolean }) {
+function AssessmentCard({ topic, showPlan, inputReceived, validated }: {
+  topic: WorkstreamTopic; showPlan: boolean; inputReceived: boolean; validated: boolean
+}) {
+  const finding = inputReceived ? topic.finding : null
   return (
     <article className={styles.topic}>
       <h3>{topic.title}</h3>
@@ -81,7 +97,7 @@ function AssessmentCard({ topic, showPlan, validated }: { topic: WorkstreamTopic
         </div>
       )}
       <dl className={styles.topicData}>
-        <div><dt>Team finding</dt><dd>{(validated && topic.finding) || 'No data'}</dd></div>
+        <div><dt>{finding && !validated ? 'Draft team finding' : 'Team finding'}</dt><dd>{finding ?? 'No data'}</dd></div>
         {showPlan && (
           <>
             <div><dt>Team priority</dt><dd>{(validated && topic.priority) || 'No data'}</dd></div>
@@ -90,7 +106,7 @@ function AssessmentCard({ topic, showPlan, validated }: { topic: WorkstreamTopic
           </>
         )}
       </dl>
-      {validated && topic.findingEvidenceIds.length > 0 && (
+      {finding && topic.findingEvidenceIds.length > 0 && (
         <details className={styles.inputDetails}>
           <summary>Team finding sources <ChevronDown size={16} aria-hidden="true" /></summary>
           <RecordSources record={{ source: [], evidenceIds: topic.findingEvidenceIds }} />
@@ -103,21 +119,41 @@ function AssessmentCard({ topic, showPlan, validated }: { topic: WorkstreamTopic
 function TeamReview({ workstream }: { workstream: TeamContribution }) {
   const { validated, inputReceived, frameworkAvailable, requests, missingData } = workstream
   const nextRequests = requests.filter((request) => request.status !== 'Validated')
+  const findings = inputReceived && (
+    <>
+      <h3>Key findings</h3>
+      {workstream.keyFindings.length > 0 ? <ul>{workstream.keyFindings.map((item) => <li key={item}>{item}</li>)}</ul> : <p>No data</p>}
+      {(validated || workstream.recommendations.length > 0) && (
+        <>
+          <h3>{validated ? 'Recommendations' : 'Proposed implications'}</h3>
+          {workstream.recommendations.length > 0 ? <ul>{workstream.recommendations.map((item) => <li key={item}>{item}</li>)}</ul> : <p>No data</p>}
+        </>
+      )}
+      <RecordSources record={{ source: workstream.sources, evidenceIds: workstream.evidenceIds.filter((id) => (
+        evidence.some((item) => item.id === id && item.evidenceType === 'TEAM INPUT')
+      )) }} />
+    </>
+  )
   return (
     <article className={styles.teamPanel}>
       <div className={styles.contextTitle}>
-        <span><Workflow size={20} aria-hidden="true" /> {validated ? 'Validated team contribution' : frameworkAvailable ? 'Integration inputs' : 'Team recommendation pending'}</span>
-        {validated && <EvidenceBadge type="TEAM INPUT" />}
+        <span><Workflow size={20} aria-hidden="true" /> {validated ? 'Validated team contribution' : inputReceived ? 'Draft team submission' : frameworkAvailable ? 'Integration inputs' : 'Team recommendation pending'}</span>
+        {inputReceived && <EvidenceBadge type="TEAM INPUT" />}
       </div>
-      {validated ? (
-        <>
-          <h3>Key findings</h3>
-          {workstream.keyFindings.length > 0 ? <ul>{workstream.keyFindings.map((item) => <li key={item}>{item}</li>)}</ul> : <p>No data</p>}
-          <h3>Recommendations</h3>
-          {workstream.recommendations.length > 0 ? <ul>{workstream.recommendations.map((item) => <li key={item}>{item}</li>)}</ul> : <p>No data</p>}
-          <RecordSources record={{ source: workstream.sources, evidenceIds: [] }} />
-        </>
-      ) : (
+      {inputReceived && (
+        <div className={styles.submissionNotes}>
+          {validated ? findings : (
+            <>
+              {workstream.submissionSummary && <p className="muted">{workstream.submissionSummary}</p>}
+              <details className={styles.inputDetails}>
+                <summary>Draft findings and references <ChevronDown size={16} aria-hidden="true" /></summary>
+                {findings}
+              </details>
+            </>
+          )}
+        </div>
+      )}
+      {!validated && (
         <MissingTeamInput workstream={workstream.workstream} items={nextRequests.map((request) => request.requirement)}>
           <p>{inputReceived ? 'Submission received and awaiting validation.' : 'Awaiting validated team analysis.'}</p>
           <ul className={styles.relatedLinks} aria-label="Affected strategy views">
@@ -127,7 +163,7 @@ function TeamReview({ workstream }: { workstream: TeamContribution }) {
       )}
       {missingData.length > 0 && (
         <details className={styles.inputDetails}>
-          <summary>Outstanding values and conclusions <ChevronDown size={16} aria-hidden="true" /></summary>
+          <summary>{inputReceived && !validated ? 'Values awaiting validation' : 'Outstanding values and conclusions'} <ChevronDown size={16} aria-hidden="true" /></summary>
           <ul>{missingData.map((item) => <li key={item}>{item} <span>No data</span></li>)}</ul>
         </details>
       )}
@@ -140,11 +176,12 @@ export default function WorkstreamPage() {
   const workstream = workstreams.find((item) => `w${item.workstreamId}` === id)
   if (!workstream) return <NotFoundPage />
 
-  const { workstreamId, frameworkAvailable, topics, metrics, requests, validated } = workstream
+  const { workstreamId, frameworkAvailable, topics, metrics, requests, inputReceived, validated } = workstream
   const related = {
     1: [2, 4], 2: [3], 3: [2, 6], 4: [5], 5: [4, 6], 6: [3, 5], 7: [1, 2, 3, 4, 5, 6, 8], 8: [7],
   }[workstreamId]
   const showPlan = workstreamId === 3 || workstreamId === 5
+  const hasReportedMetrics = metrics.some(({ value }) => value.evidenceType === 'VERIFIED FACT')
 
   return (
     <div className={`page ${styles.workstreamPage}`}>
@@ -173,20 +210,27 @@ export default function WorkstreamPage() {
       {metrics.length > 0 && (
         <section className={styles.section} aria-labelledby="workstream-metrics">
           <div className={styles.sectionHeader}>
-            <h2 id="workstream-metrics">Investment case metrics</h2>
-            <p>Record the measurement boundary and source with each validated result.</p>
+            <h2 id="workstream-metrics">{hasReportedMetrics ? 'Reported benchmarks and case metrics' : 'Investment case metrics'}</h2>
+            <p>{hasReportedMetrics ? 'Reported benchmarks show their original period and scope. Candidate-site figures require a case-specific source.' : 'Record the measurement boundary and source with each validated result.'}</p>
           </div>
           <dl className={styles.metricList}>
-            {metrics.map((item) => (
-              <div key={item.id}>
-                <dt>{item.title}</dt>
-                <dd>{validated ? <DatumValue datum={item.value} unit={item.unit ?? undefined} /> : 'No data'}</dd>
-                <dd>{item.description}</dd>
-                {validated && item.value.value !== null && (
-                  <dd><EvidenceBadge type={item.value.evidenceType} /><RecordSources record={{ source: [], evidenceIds: item.value.evidenceIds }} /></dd>
-                )}
-              </div>
-            ))}
+            {metrics.map(({ id, title, description, unit, value }) => {
+              const published = value.value !== null && (value.evidenceType === 'VERIFIED FACT' || validated)
+              return (
+                <div key={id}>
+                  <dt>{title}</dt>
+                  <dd>{published ? <DatumValue datum={value} unit={unit ?? undefined} /> : 'No data'}</dd>
+                  <dd className={styles.metricDescription}>{description}</dd>
+                  {published && (
+                    <dd className={styles.metricProvenance}>
+                      <p>{value.period ?? 'No data'} · {value.scope}</p>
+                      <EvidenceBadge type={value.evidenceType} />
+                      <RecordSources record={{ source: [], evidenceIds: value.evidenceIds }} />
+                    </dd>
+                  )}
+                </div>
+              )
+            })}
           </dl>
         </section>
       )}
@@ -194,10 +238,10 @@ export default function WorkstreamPage() {
         <section className={styles.section} aria-labelledby="assessment-topics">
           <div className={styles.sectionHeader}>
             <h2 id="assessment-topics">{showPlan ? 'Assessment areas' : 'Findings to validate'}</h2>
-            <p>{showPlan ? 'Technical context frames each option. Team priority, timing and rationale follow validation.' : 'Each topic has a place for the validated team finding.'}</p>
+            <p>{showPlan ? 'Technical context frames each option. Team priority, timing and rationale follow validation.' : 'Review source context and any submitted findings for each topic.'}</p>
           </div>
           <div className={styles.topicGrid}>
-            {topics.map((topic) => <AssessmentCard key={topic.id} topic={topic} showPlan={showPlan} validated={validated} />)}
+            {topics.map((topic) => <AssessmentCard key={topic.id} topic={topic} showPlan={showPlan} inputReceived={inputReceived} validated={validated} />)}
           </div>
         </section>
       )}

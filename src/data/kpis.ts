@@ -1,5 +1,6 @@
 import type { Datum, KPI } from '../models/strategy'
 import { evidenceCheckedOn } from './sources'
+import { ip2025Locators, ip2025ReportId, ip2025ReviewedOn } from './submissions/ip-2025-evidence'
 
 function missing(...inputRequestIds: string[]): Datum<number> {
   return { value: null, evidenceType: 'NO DATA', inputRequestIds }
@@ -16,14 +17,167 @@ const proposed = {
   lastUpdated: evidenceCheckedOn,
 } as const
 
-const activeChargingPoints: Datum<number> = {
-  value: 376,
-  evidenceType: 'VERIFIED FACT',
-  evidenceIds: ['E08', 'E10'],
-  scope: 'IPlanet active charging points as defined in the Group sustainability report',
-  period: 'FY2025',
-  lastUpdated: null,
+interface HistoricalMetric {
+  id: string
+  title: string
+  definition: string
+  unit: string
+  boundary: string
+  current: number
+  baseline?: number
+  baselineScope?: string
+  target?: number
+  locators: readonly string[]
+  evidenceIds: readonly string[]
+  responsibleSource: string
+  inputRequestIds: readonly string[]
 }
+
+function historicalKpi(metric: HistoricalMetric): KPI {
+  function reported(value: number, period: 'FY2024' | 'FY2025' | 'FY2030', scope: string): Datum<number> {
+    return {
+      value,
+      evidenceType: 'VERIFIED FACT',
+      evidenceIds: metric.evidenceIds,
+      period,
+      scope,
+      lastUpdated: null,
+    }
+  }
+
+  return {
+    ...proposed,
+    id: metric.id,
+    title: metric.title,
+    description: 'Historical company disclosure for the stated reporting period.',
+    status: 'Historical reference',
+    evidenceType: 'VERIFIED FACT',
+    source: metric.locators.map((locator) => ({ sourceId: ip2025ReportId, locator })),
+    evidenceIds: metric.evidenceIds,
+    lastUpdated: ip2025ReviewedOn,
+    definition: metric.definition,
+    unit: metric.unit,
+    boundary: metric.boundary,
+    expectedDataSource: 'IP Sustainability Report 2025, English edition',
+    owner: metric.responsibleSource,
+    frequency: 'Annual historical disclosure',
+    current: reported(metric.current, 'FY2025', metric.boundary),
+    baseline: metric.baseline === undefined
+      ? missing(...metric.inputRequestIds)
+      : reported(metric.baseline, 'FY2024', metric.baselineScope ?? metric.boundary),
+    target: metric.target === undefined
+      ? missing(...metric.inputRequestIds)
+      : reported(metric.target, 'FY2030', 'Company-reported Table 23 plan for this reporting boundary.'),
+  }
+}
+
+const historicalMetrics: readonly HistoricalMetric[] = [
+  {
+    id: 'fy2025-active-charge-points',
+    title: 'IPlanet active charging points · FY2025',
+    definition: 'Active charging points disclosed by IP for IPlanet.',
+    unit: 'charging points',
+    boundary: 'Table 23 counts points separately from connected sites. The baseline field holds the reported FY2024 comparative.',
+    current: 376,
+    baseline: 140,
+    target: 2062,
+    locators: [ip2025Locators.charging],
+    evidenceIds: ['ip-2025-iplanet-footprint', 'E08'],
+    responsibleSource: 'IPlanet, company-reported reference',
+    inputRequestIds: ['ws4-input', 'ws5-input'],
+  },
+  {
+    id: 'fy2025-iplanet-active-sites',
+    title: 'Connected and supplying sites · FY2025',
+    definition: 'Active points of sale in Table 23 of the IPlanet chapter that were connected and supplying.',
+    unit: 'sites',
+    boundary: 'Table 23 reporting boundary. The FY2025 network overview also gives 101 points of sale with charging, including IPlanet and IP motorway sites.',
+    current: 101,
+    baseline: 32,
+    target: 416,
+    locators: [ip2025Locators.charging, ip2025Locators.network],
+    evidenceIds: ['ip-2025-iplanet-footprint', 'E08'],
+    responsibleSource: 'IPlanet, company-reported reference',
+    inputRequestIds: ['ws4-input', 'ws5-input'],
+  },
+  {
+    id: 'fy2025-iplanet-capital-allocation',
+    title: 'IPlanet charging investment allocation · FY2025 plan',
+    definition: 'Capital allocated under the 2025 plan as reported in the footnote to Table 23.',
+    unit: 'EUR',
+    boundary: 'Company-reported annual portfolio allocation, including auxiliary photovoltaic services. Candidate-site capex requires a separate estimate.',
+    current: 50_000_000,
+    locators: [`${ip2025Locators.charging}, investment footnote`],
+    evidenceIds: ['ip-2025-iplanet-investment'],
+    responsibleSource: 'IPlanet, company-reported reference',
+    inputRequestIds: ['ws4-input', 'ws5-input', 'ws6-input'],
+  },
+  {
+    id: 'fy2025-group-energy-consumption',
+    title: 'IP Group energy consumed · FY2025',
+    definition: 'Energy consumed within the reporting organisation.',
+    unit: 'TJ',
+    boundary: 'IP Group consolidated energy disclosure. Table 48 states the FY2024 comparative at whole-TJ precision.',
+    current: 27_343.57,
+    baseline: 29_888,
+    locators: [ip2025Locators.energy, ip2025Locators.comparison],
+    evidenceIds: ['ip-2025-group-energy', 'E10'],
+    responsibleSource: 'IP Group, company-reported reference',
+    inputRequestIds: ['ws2-input'],
+  },
+  {
+    id: 'fy2025-group-energy-intensity',
+    title: 'IP Group energy intensity · FY2025',
+    definition: 'Group energy consumption in GJ divided by tonnes of products sold, including trading.',
+    unit: 'GJ/t products sold',
+    boundary: 'Corporate sales denominator from §9.1. Refinery intensity requires plant energy use and crude throughput.',
+    current: 1.52,
+    locators: [ip2025Locators.energy],
+    evidenceIds: ['ip-2025-group-energy', 'E10'],
+    responsibleSource: 'IP Group, company-reported reference',
+    inputRequestIds: ['ws2-input'],
+  },
+  {
+    id: 'fy2025-group-scope1',
+    title: 'IP Group Scope 1 emissions · FY2025',
+    definition: 'Direct greenhouse gas emissions as reported in the Group inventory.',
+    unit: 'tCO₂e',
+    boundary: 'Consolidated Group inventory. Table 48 gives the FY2024 comparative to the nearest tonne.',
+    current: 1_525_024.86,
+    baseline: 1_565_415,
+    baselineScope: 'FY2024 Group direct emissions as rounded in Table 48.',
+    locators: [ip2025Locators.scope1, ip2025Locators.comparison],
+    evidenceIds: ['ip-2025-group-emissions', 'E10'],
+    responsibleSource: 'IP Group, company-reported reference',
+    inputRequestIds: ['ws2-input'],
+  },
+  {
+    id: 'fy2025-group-scope2-location',
+    title: 'IP Group Scope 2 location-based · FY2025',
+    definition: 'Location-based indirect emissions from purchased grid electricity, as reported by the Group.',
+    unit: 'tCO₂e',
+    boundary: 'Group disclosure using the report’s location-based emission factor. The FY2024 comparator reflects an earlier factor and a SARPOM cogeneration maintenance outage.',
+    current: 52_139.53,
+    baseline: 98_491.17,
+    baselineScope: 'FY2024 Group location-based emissions quoted in §9.2, using the earlier ISPRA factor.',
+    locators: [ip2025Locators.scope2, ip2025Locators.emissionsInventory],
+    evidenceIds: ['ip-2025-group-emissions', 'E10'],
+    responsibleSource: 'IP Group, company-reported reference',
+    inputRequestIds: ['ws2-input', 'ws4-input'],
+  },
+  {
+    id: 'fy2025-group-scope2-market',
+    title: 'IP Group Scope 2 market-based · FY2025',
+    definition: 'Market-based indirect emissions from purchased grid electricity, as reported by the Group.',
+    unit: 'tCO₂e',
+    boundary: 'Group disclosure using the report’s market-based factor. The location-based inventory is a separate series.',
+    current: 108_817.22,
+    locators: [ip2025Locators.scope2],
+    evidenceIds: ['ip-2025-group-emissions', 'E10'],
+    responsibleSource: 'IP Group, company-reported reference',
+    inputRequestIds: ['ws2-input', 'ws4-input'],
+  },
+]
 
 export const kpis: readonly KPI[] = [
   {
@@ -37,7 +191,7 @@ export const kpis: readonly KPI[] = [
     expectedDataSource: 'Site energy meters, fuel and steam balance, throughput reconciliation',
     owner: 'Refining energy manager',
     frequency: 'Monthly',
-    evidenceIds: ['E10', 'missing-pilot-inputs'],
+    evidenceIds: ['E10', 'ip-2025-group-energy', 'missing-pilot-inputs'],
     current: missing('ws2-input'),
     baseline: missing('ws2-input'),
     target: missing('ws3-input', 'ws6-input'),
@@ -53,7 +207,7 @@ export const kpis: readonly KPI[] = [
     expectedDataSource: 'Emission inventory, installation monitoring and verified fuel data',
     owner: 'Sustainability and compliance',
     frequency: 'Quarterly, reconciled annually',
-    evidenceIds: ['E10', 'missing-pilot-inputs'],
+    evidenceIds: ['E10', 'ip-2025-group-emissions', 'missing-pilot-inputs'],
     current: missing('ws2-input'),
     baseline: missing('ws2-input'),
     target: missing('ws3-input', 'ws6-input'),
@@ -69,7 +223,7 @@ export const kpis: readonly KPI[] = [
     expectedDataSource: 'Electricity and heat invoices, meter records, approved factors and supplier instruments',
     owner: 'Sustainability and compliance',
     frequency: 'Quarterly, reconciled annually',
-    evidenceIds: ['E10', 'missing-pilot-inputs'],
+    evidenceIds: ['E10', 'ip-2025-group-emissions', 'missing-pilot-inputs'],
     current: missing('ws2-input', 'ws4-input'),
     baseline: missing('ws2-input', 'ws4-input'),
     target: missing('ws3-input', 'ws6-input'),
@@ -85,7 +239,7 @@ export const kpis: readonly KPI[] = [
     expectedDataSource: 'Sales ledger, batch traceability, certification records and energy content factors',
     owner: 'Fuel portfolio and sustainability',
     frequency: 'Monthly, reconciled quarterly',
-    evidenceIds: ['E02', 'E06', 'missing-pilot-inputs'],
+    evidenceIds: ['E02', 'E06', 'ip-2025-biofuel-supply', 'missing-pilot-inputs'],
     current: missing('ws3-input', 'ws5-input'),
     baseline: missing('ws3-input', 'ws5-input'),
     target: missing('ws1-input', 'ws6-input'),
@@ -101,7 +255,7 @@ export const kpis: readonly KPI[] = [
     expectedDataSource: 'Site portfolio, eligibility assessments and commissioning sign-off',
     owner: 'Distribution programme lead',
     frequency: 'Monthly',
-    evidenceIds: ['E08', 'missing-pilot-inputs'],
+    evidenceIds: ['E08', 'ip-2025-network-boundary', 'missing-pilot-inputs'],
     current: missing('ws4-input', 'ws5-input'),
     baseline: missing('ws4-input', 'ws5-input'),
     target: missing('ws5-input', 'ws6-input'),
@@ -211,23 +365,5 @@ export const kpis: readonly KPI[] = [
     baseline: missing('ws7-input'),
     target: missing('ws7-input'),
   },
-  {
-    ...proposed,
-    id: 'fy2025-active-charge-points',
-    title: 'IPlanet active charging points · FY2025',
-    description: 'A dated, company-reported reference for the IPlanet network.',
-    status: 'Historical reference',
-    evidenceType: 'VERIFIED FACT',
-    source: [{ sourceId: 'ip-report-2025', locator: '§9.4, Table 23, p. 86' }],
-    evidenceIds: ['E08', 'E10'],
-    definition: 'Count of active charging points as disclosed by IP for IPlanet in fiscal year 2025.',
-    unit: 'charging points',
-    boundary: 'IPlanet FY2025 perimeter. Connected and dispensing sites are counted separately.',
-    expectedDataSource: 'IP Sustainability Report 2025, Table 23',
-    owner: 'IPlanet, company-reported reference',
-    frequency: 'Annual historical disclosure',
-    current: activeChargingPoints,
-    baseline: missing('ws4-input', 'ws5-input'),
-    target: missing('ws5-input'),
-  },
+  ...historicalMetrics.map(historicalKpi),
 ]

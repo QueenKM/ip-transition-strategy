@@ -1,0 +1,156 @@
+import type { EvidenceItem, SourceDocument } from '../../models/strategy'
+
+export const ip2025ReportId = 'ip-2025-sustainability-upload'
+export const ip2025ReviewedOn = '2026-12-02'
+
+export const ip2025Locators = {
+  reportingPerimeter: '§5.1 and §20, printed pp. 16, 156 / PDF pp. 18, 158',
+  refining: '§7.1, printed pp. 34–37, 39 / PDF pp. 36–39, 41',
+  methodology: '§20, printed p. 156 / PDF p. 158',
+  network: '§7.1, printed p. 38 / PDF p. 40',
+  charging: '§9.4, Table 23, printed p. 86 / PDF p. 88',
+  energy: '§9.1, Table 18, printed p. 67 / PDF p. 69',
+  scope1: '§9.2, printed p. 70 / PDF p. 72',
+  scope2: '§9.2, printed p. 71 / PDF p. 73',
+  emissionsInventory: '§9.2, Table 21, printed p. 73 / PDF p. 75',
+  comparison: '§21, Table 48, printed p. 158 / PDF p. 160',
+  biofuelSupply: 'Printed pp. 40, 74, 84 / PDF pp. 42, 76, 86',
+} as const
+
+export const ip2025Sources: readonly SourceDocument[] = [
+  {
+    id: ip2025ReportId,
+    title: 'Sustainability Report 2025, English edition',
+    publisher: 'Italiana Petroli',
+    kind: 'Company disclosure',
+    url: 'https://www.italianapetroli.it/wp-content/uploads/2026/05/2025-Sustainability-Report.pdf',
+    fileName: '2025-Sustainability-Report.pdf',
+    publishedOn: null,
+    effectiveOn: null,
+    checkedOn: ip2025ReviewedOn,
+  },
+]
+
+const companyReported = {
+  status: 'Available',
+  evidenceType: 'VERIFIED FACT',
+  evidenceIds: [],
+  owner: 'Italiana Petroli corporate reporting',
+  timeHorizon: null,
+  dependencies: [],
+  assumptions: [],
+  lastUpdated: ip2025ReviewedOn,
+  reportingPeriod: 'FY2025',
+} as const
+
+export const ip2025Evidence: readonly EvidenceItem[] = [
+  {
+    ...companyReported,
+    id: 'ip-2025-reporting-perimeter',
+    title: 'IP Sustainability Report 2025 reporting boundary',
+    description: 'The English edition describes IP Group activities and results for 1 January through 31 December 2025. The general financial boundary uses line-by-line consolidated entities. The report separately defines network and IPlanet operating indicators and identifies FY2024 as its corporate decarbonisation-plan baseline.',
+    source: [{ sourceId: ip2025ReportId, locator: ip2025Locators.reportingPerimeter }],
+    scope: 'IP Group corporate disclosure with metric-specific scopes',
+    caveat: 'The report describes limited assurance excluding EU Taxonomy information. It identifies a reporting-perimeter change that limits comparability of FY2023 with FY2024 and FY2025.',
+    inputRequestIds: [],
+    impactOfGap: null,
+  },
+  {
+    ...companyReported,
+    id: 'ip-2025-refining-perimeter',
+    title: 'Reported crude processing and product storage capacity',
+    description: 'IP reports 10 million tonnes of aggregate crude processing capacity across Falconara Marittima and Trecate plus the Alma Ravenna processing agreement. It reports 5 million cubic metres of product storage capacity. The storage definition includes owned depots, shareholdings and depots with an open storage account.',
+    source: [
+      { sourceId: ip2025ReportId, locator: ip2025Locators.refining },
+      { sourceId: ip2025ReportId, locator: ip2025Locators.methodology },
+    ],
+    scope: 'Disclosed IP industrial and logistics perimeter, including contract capacity',
+    caveat: 'The figures describe aggregate capacity. Asset-specific capacity, throughput, spare volume and access for an individual project require separate evidence.',
+    inputRequestIds: ['ws2-input', 'ws3-input'],
+    impactOfGap: 'Candidate refining measures require unit and site operating baselines.',
+  },
+  {
+    ...companyReported,
+    id: 'ip-2025-group-energy',
+    title: 'Reported Group energy and energy intensity',
+    description: 'IP reports 27,343.57 TJ consumed within the Group in FY2025 and reports 29,888 TJ for FY2024 at Appendix precision. FY2025 Group energy intensity is 1.52 GJ per tonne of products sold, including trading.',
+    source: [
+      { sourceId: ip2025ReportId, locator: ip2025Locators.energy },
+      { sourceId: ip2025ReportId, locator: ip2025Locators.comparison },
+    ],
+    scope: 'Corporate energy consumed within the organisation and Group product-sales denominator',
+    reportingPeriod: 'FY2025 with FY2024 comparative energy consumption',
+    caveat: 'The corporate product-sales denominator differs from tonnes of crude processed at an individual refinery. Table 48 reports the 2024 comparison to whole TJ.',
+    inputRequestIds: ['ws2-input'],
+    impactOfGap: 'Refinery and process energy intensity still need matched site throughput and meter records.',
+  },
+  {
+    ...companyReported,
+    id: 'ip-2025-group-emissions',
+    title: 'Reported Group greenhouse gas inventory',
+    description: 'IP reports 1,525,024.86 tCO₂e of Group Scope 1 emissions in FY2025. Purchased-electricity Scope 2 was 52,139.53 tCO₂e location-based and 108,817.22 tCO₂e market-based. The report also gives FY2024 comparatives of 1,565,415 tCO₂ for Scope 1 at Appendix precision and 98,491.17 tCO₂ for location-based Scope 2.',
+    source: [
+      { sourceId: ip2025ReportId, locator: ip2025Locators.scope1 },
+      { sourceId: ip2025ReportId, locator: ip2025Locators.scope2 },
+      { sourceId: ip2025ReportId, locator: ip2025Locators.emissionsInventory },
+      { sourceId: ip2025ReportId, locator: ip2025Locators.comparison },
+    ],
+    scope: 'Company Group inventory, with location-based and market-based Scope 2 shown separately',
+    reportingPeriod: 'FY2025 with selected FY2024 comparatives',
+    caveat: 'IP attributes the high FY2024 location-based value partly to the SARPOM cogeneration maintenance outage and uses different ISPRA factors between years. The inventory, its methods and pilot boundaries require separate treatment.',
+    inputRequestIds: ['ws2-input', 'ws3-input'],
+    impactOfGap: 'Candidate-site emissions and measured project effects need a separate operating baseline.',
+  },
+  {
+    ...companyReported,
+    id: 'ip-2025-network-boundary',
+    title: 'Reported distribution network perimeters',
+    description: 'The report describes 4,575 points of sale across IP, IPlanet and affiliated partners. Its methodological note defines a narrower set of 4,025 active owned or agreement-operated service stations, including 507 IPlanet service stations and sites temporarily closed to sales.',
+    source: [
+      { sourceId: ip2025ReportId, locator: ip2025Locators.network },
+      { sourceId: ip2025ReportId, locator: ip2025Locators.methodology },
+    ],
+    scope: 'Reported distribution-sales perimeter and distinct methodological station count',
+    caveat: 'The different perimeters are unsuitable as approved site-cohort denominators without reconciliation. The 507 IPlanet service stations are a separate measure from active charging locations.',
+    inputRequestIds: ['ws4-input', 'ws5-input'],
+    impactOfGap: 'An eligibility denominator, consent and grid assessment are required for a proposed conversion cohort.',
+  },
+  {
+    ...companyReported,
+    id: 'ip-2025-iplanet-footprint',
+    title: 'IPlanet active charging footprint and comparative counts',
+    description: 'In Table 23, IP reports 101 active connected and supplying sites and 376 active IPlanet charging points for FY2025, compared with 32 sites and 140 points in FY2024. The table separately lists a FY2030 plan of 416 sites and 2,062 charging points. The report describes 166 mechanical construction completions during 2025.',
+    source: [
+      { sourceId: ip2025ReportId, locator: ip2025Locators.charging },
+      { sourceId: ip2025ReportId, locator: ip2025Locators.network },
+    ],
+    scope: 'Historical IPlanet connected and supplying sites and active charging points',
+    reportingPeriod: 'FY2025, FY2024 comparatives and the reported FY2030 plan',
+    caveat: 'The network overview uses the same count of 101 for points of sale with charging, including IPlanet and IP motorway sites. The measures have distinct descriptions. Candidate utilisation and availability require operating evidence at individual sites.',
+    inputRequestIds: ['ws4-input', 'ws5-input'],
+    impactOfGap: 'Candidate service uptime, utilisation and rollout eligibility still require site-level operating records.',
+  },
+  {
+    ...companyReported,
+    id: 'ip-2025-iplanet-investment',
+    title: 'Reported IPlanet charging investment and 2025 allocation',
+    description: 'The footnote to Table 23 reports approximately €104 million of investment during 2023–2025 and €50 million allocated under the 2025 plan. The 2025 allocation includes €3 million earmarked for auxiliary photovoltaic services.',
+    source: [{ sourceId: ip2025ReportId, locator: `${ip2025Locators.charging}, investment footnote` }],
+    scope: 'Reported IPlanet portfolio investment and FY2025 plan allocation',
+    reportingPeriod: 'FY2025 allocation and 2023–2025 aggregate',
+    caveat: 'A site investment case needs its own equipment, civil works, electrical and grid connection costs, plus demand and operating assumptions.',
+    inputRequestIds: ['ws4-input', 'ws5-input', 'ws6-input'],
+    impactOfGap: 'The reported portfolio allocation cannot establish the installed cost or return for a candidate site.',
+  },
+  {
+    ...companyReported,
+    id: 'ip-2025-biofuel-supply',
+    title: 'Reported biofuel sourcing and product releases',
+    description: 'The report describes procurement of finished products, co-processing at Trecate and Falconara, and routes for releasing HVO pure or blended. IP reports processing approximately 100,200 tonnes of bio-derived feedstock in 2025. It reports combined releases for consumption of more than 533,000 tonnes of biofuels, SAF and HVO, of which more than 170,000 tonnes were HVO.',
+    source: [{ sourceId: ip2025ReportId, locator: ip2025Locators.biofuelSupply }],
+    scope: 'Group FY2025 disclosed supplies and releases for consumption across product channels',
+    caveat: 'Released mass across product channels uses a different boundary from certified energy sales by channel. Current station stock, individual batches and pilot supply or fleet compatibility require separate confirmation.',
+    inputRequestIds: ['ws3-input', 'ws5-input', 'ws6-input'],
+    impactOfGap: 'Verify certified supply, availability and economics for the specific pilot.',
+  },
+]

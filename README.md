@@ -33,10 +33,10 @@ The platform gives all eight workstreams a place in the group solution. Workstre
 
 | Workstream | Scope | Input status |
 | --- | --- | --- |
-| [W1](https://queenkm.github.io/ip-transition-strategy/#/workstreams/w1) | Regulation, Market & Demand | Awaiting team input |
+| [W1](https://queenkm.github.io/ip-transition-strategy/#/workstreams/w1) | Regulation, Market & Demand | Supporting outline received. Formal input pending. |
 | [W2](https://queenkm.github.io/ip-transition-strategy/#/workstreams/w2) | Refining Current State & Benchmarking | Awaiting team input |
 | [W3](https://queenkm.github.io/ip-transition-strategy/#/workstreams/w3) | Refining Solutions | Awaiting team input |
-| [W4](https://queenkm.github.io/ip-transition-strategy/#/workstreams/w4) | Distribution Current State & Benchmarking | Awaiting team input |
+| [W4](https://queenkm.github.io/ip-transition-strategy/#/workstreams/w4) | Distribution Current State & Benchmarking | Draft received for review |
 | [W5](https://queenkm.github.io/ip-transition-strategy/#/workstreams/w5) | Distribution Solutions | Awaiting team input |
 | [W6](https://queenkm.github.io/ip-transition-strategy/#/workstreams/w6) | Economics, Technology Maturity & Risks | Awaiting team input |
 | [W7](https://queenkm.github.io/ip-transition-strategy/#/workstreams/w7) | Integrated Strategy, Roadmap & Digital Decision Support | In development / available |
@@ -44,7 +44,7 @@ The platform gives all eight workstreams a place in the group solution. Workstre
 
 ## Strategy integration status
 
-Each area identifies what is available, who must supply the next input and which decisions depend on it. Final team conclusions appear after validation. Unavailable values display **No data**, and public evidence has its own scope and provenance. [Submission and validation guide](docs/TEAM_INPUT_GUIDE.md)
+Each area identifies what is available, who must supply the next input and which decisions depend on it. Received drafts and final team conclusions are labelled by review status. Unavailable values display **No data**, and public evidence has its own scope and provenance. [Submission and validation guide](docs/TEAM_INPUT_GUIDE.md)
 
 ## Context
 
@@ -52,11 +52,11 @@ Public and lecture references describe the regulation, market and competition re
 
 ## Refining
 
-W2 establishes the refinery asset boundary, comparable baselines and constraints. W3 will assess the options and supply priorities, timing and rationale. Company disclosures and lecture context appear separately from both team submissions. [Refining context](https://queenkm.github.io/ip-transition-strategy/#/workstreams/w2) · [Refining solutions](https://queenkm.github.io/ip-transition-strategy/#/workstreams/w3)
+W2 includes the company-reported refining perimeter and historical Group energy and emission references. A refinery case still needs site-level baselines. W3 will assess the options and supply priorities, timing and rationale. [Refining context](https://queenkm.github.io/ip-transition-strategy/#/workstreams/w2) · [Refining solutions](https://queenkm.github.io/ip-transition-strategy/#/workstreams/w3)
 
 ## Distribution
 
-W4 establishes the relevant network, customer segments and site constraints. W5 will evaluate charging, fuels, station formats and customer and fleet services. [Distribution context](https://queenkm.github.io/ip-transition-strategy/#/workstreams/w4) · [Distribution solutions](https://queenkm.github.io/ip-transition-strategy/#/workstreams/w5)
+W4 contains a received draft and separately sourced network, market and competitor benchmarks. W5 will evaluate charging, fuels, station formats and customer and fleet services. [Distribution context](https://queenkm.github.io/ip-transition-strategy/#/workstreams/w4) · [Distribution solutions](https://queenkm.github.io/ip-transition-strategy/#/workstreams/w5)
 
 ## Technology & economics
 
@@ -92,6 +92,8 @@ The simulated request appears as **Illustrative or modelled value**. Contracted 
 [Evidence register](https://queenkm.github.io/ip-transition-strategy/#/strategy/evidence?tab=evidence) · [Source records](src/data/sources.ts)
 
 ## Interface gallery
+
+These captures show the November walkthrough. The live platform includes the December source and workstream updates.
 
 [![Group strategy home with the full strategy flow and eight workstreams](docs/screenshots/strategy-home.png)](https://queenkm.github.io/ip-transition-strategy/)
 

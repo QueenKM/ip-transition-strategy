@@ -1,4 +1,8 @@
 import type { SourceDocument } from '../models/strategy'
+import { ip2025Sources } from './submissions/ip-2025-evidence'
+import { lectureSources } from './submissions/lecture-updates'
+import { w1Sources } from './submissions/w1-regulatory-evidence'
+import { w4Sources } from './submissions/w4-distribution-evidence'
 
 export const evidenceCheckedOn = '2026-11-26'
 export const lecture3CheckedOn = '2026-11-27'
@@ -267,4 +271,8 @@ export const sources: readonly SourceDocument[] = [
     url: 'https://media.edenred.com/edenred-completes-the-acquisition-of-ip-energy-cards-business-becoming-a-leader-in-b2b-mobility-services-in-italy/',
     publishedOn: '2024-12-03',
   },
+  ...lectureSources,
+  ...w1Sources,
+  ...w4Sources,
+  ...ip2025Sources,
 ]

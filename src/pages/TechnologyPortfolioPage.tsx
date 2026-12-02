@@ -8,6 +8,7 @@ import { StrategyRecordLinks } from '../components/strategy/StrategyRecordLinks'
 import { initiatives } from '../data/initiatives'
 import { gates } from '../data/gates'
 import { risks } from '../data/risks'
+import { lectureEvidence } from '../data/submissions/lecture-updates'
 import { technologies } from '../data/technologies'
 import { workstreams } from '../data/workstreams'
 import type { AssessmentDimension, Horizon, PortfolioPriority, TechnologyOption, WorkstreamId } from '../models/strategy'
@@ -72,14 +73,24 @@ function PortfolioInputs({ technology }: { technology: TechnologyOption }) {
 function IndustryContext({ technology }: { technology: TechnologyOption }) {
   const documented = gates.flatMap((gate) => technology.initiativeIds.includes(gate.initiativeId) ? gate.checks : [])
     .find((check) => check.id === 'technologyMaturity' && check.finding.evidenceType === 'VERIFIED FACT')
+  const topicReferences = new Set(workstreams.flatMap((stream) => stream.topics)
+    .filter((topic) => topic.affectedRecords.some((record) => record.kind === 'technology' && record.id === technology.id))
+    .flatMap((topic) => topic.evidenceIds))
+  const lectureReferences = lectureEvidence.filter((item) => item.evidenceType === 'VERIFIED FACT' && topicReferences.has(item.id))
+  const references = [...new Set([
+    ...(documented?.finding.evidenceType === 'VERIFIED FACT' ? documented.finding.evidenceIds : []),
+    ...lectureReferences.map(({ id }) => id),
+  ])]
   return (
     <div className={styles.industryContext}>
       <strong>Market / technical context</strong>
       {documented?.finding.evidenceType === 'VERIFIED FACT' ? (
-        <><EvidenceBadge type="VERIFIED FACT" /><p>{documented.rationale}</p><RecordSources record={{ source: [], evidenceIds: documented.finding.evidenceIds }} /></>
+        <><EvidenceBadge type="VERIFIED FACT" /><p>{documented.rationale}</p></>
       ) : (
         <p>Verified industry maturity · No data. See the disclosed Part 7 assessment and its source references.</p>
       )}
+      {lectureReferences.length > 0 && <p>Lecture 4 provides screening methods for this option.</p>}
+      <RecordSources record={{ source: [], evidenceIds: references }} />
     </div>
   )
 }

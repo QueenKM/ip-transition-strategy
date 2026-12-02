@@ -19,6 +19,9 @@ export function validateData(): string[] {
   const issues: string[] = []
   const sourceIds = new Set(sources.map(({ id }) => id))
   const evidenceIds = new Set(evidence.map(({ id }) => id))
+  const draftEvidenceIds = new Set(evidence.filter(({ evidenceType, status }) => (
+    evidenceType === 'TEAM INPUT' && status === 'Pending'
+  )).map(({ id }) => id))
   const assumptionIds = new Set(evidence.filter(({ evidenceType }) => evidenceType === 'ASSUMPTION').map(({ id }) => id))
   const requests = teamContributions.flatMap(({ requests }) => requests)
   const requestIds = new Set(requests.map(({ id }) => id))
@@ -130,8 +133,13 @@ export function validateData(): string[] {
     references(gate.id, [gate.initiativeId], initiativeIds)
     references(gate.id, gate.riskIds, riskIds)
     unique(`${gate.id} checks`, gate.checks)
-    datum(`${gate.id} approval`, gate.approval)
-    for (const check of gate.checks) datum(`${gate.id} ${check.id}`, check.finding)
+    const readings = [['approval', gate.approval], ...gate.checks.map((check) => [check.id, check.finding] as const)] as const
+    for (const [id, finding] of readings) {
+      datum(`${gate.id} ${id}`, finding)
+      if (finding.value !== null && finding.evidenceIds.some((evidenceId) => draftEvidenceIds.has(evidenceId))) {
+        issues.push(`${gate.id} ${id} cites unvalidated team input as decision evidence.`)
+      }
+    }
   }
   for (const risk of risks) {
     references(risk.id, risk.initiativeIds, initiativeIds)
@@ -159,8 +167,11 @@ export function validateData(): string[] {
   for (const team of teamContributions) {
     unique(`${team.id} topics`, team.topics)
     unique(`${team.id} metrics`, team.metrics)
-    if (team.validated && (!team.inputReceived || !team.dateReceived || !team.lastValidated || !team.lastUpdated || !team.sources.length)) {
-      issues.push(`${team.id} needs a dated, sourced submission before validation.`)
+    if (team.inputReceived && (!team.dateReceived || !team.lastUpdated || !team.sources.length)) {
+      issues.push(`${team.id} needs a dated, sourced submission.`)
+    }
+    if (team.validated && (!team.inputReceived || !team.lastValidated)) {
+      issues.push(`${team.id} needs a received submission and review date before validation.`)
     }
     if (team.dateReceived && team.lastValidated && team.lastValidated < team.dateReceived) {
       issues.push(`${team.id} validation predates receipt.`)
@@ -177,13 +188,15 @@ export function validateData(): string[] {
       references(label, topic.inputRequestIds, requestIds)
       const delivered = Boolean(topic.finding || topic.priority || topic.timing || topic.rationale)
       if (delivered && !team.inputReceived) issues.push(`${label} has a finding without a submitted contribution.`)
-      if (delivered && team.validated && !topic.findingEvidenceIds.length) {
-        issues.push(`${label} needs evidence references for its validated finding.`)
+      if (delivered && !topic.findingEvidenceIds.length) {
+        issues.push(`${label} needs evidence references for its submitted finding.`)
       }
     }
     for (const metric of team.metrics) {
       datum(`${team.id} ${metric.id}`, metric.value)
-      if (metric.value.value !== null && !team.inputReceived) issues.push(`${team.id} has a metric without a submitted contribution.`)
+      if (metric.value.value !== null && metric.value.evidenceType !== 'VERIFIED FACT' && !team.inputReceived) {
+        issues.push(`${team.id} has a team metric without a submitted contribution.`)
+      }
     }
   }
 

@@ -34,13 +34,17 @@ export const w6 = defineWorkstream({
       id: "finance",
       title: "Investment case",
       description: "Provide a scoped cost model and its drivers.",
-      publicContext: "Lecture 3 offers classroom sensitivity examples for biomethane, hydrogen and CCS. For IP, use case-specific allowance exposure, power cost, operating hours and transport and storage tariffs where relevant.",
+      publicContext: "Lectures 3 and 4 provide classroom cost examples. IP reports an IPlanet portfolio allocation for its 2025 plan. A candidate charging case still needs site-level costs, utilisation and tariffs. A fleet case also needs duty cycle, charging mix, financing and residual-value evidence.",
       evidenceIds: [
         "E13",
         "E14",
         "E16",
         "E19",
-        "E20"
+        "E20",
+        "E-L4-CHARGING",
+        "E-L4-TCO",
+        "E-L4-MODEL",
+        "ip-2025-iplanet-investment"
       ],
       affectedRecords: [
         {
@@ -58,7 +62,8 @@ export const w6 = defineWorkstream({
         {
           kind: "phase",
           id: "long-term"
-        }
+        },
+        { kind: "kpi", id: "fy2025-iplanet-capital-allocation" }
       ]
     },
     {
