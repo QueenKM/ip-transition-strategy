@@ -2,137 +2,121 @@
 
 **Refining × Distribution × Multi-Energy Mobility**
 
-Interactive Group Strategy & Decision-Support Prototype
+A university group strategy and decision-support prototype for Italiana Petroli in Italy. The proposed **10–15-year strategy** focuses on certified HVO for compatible fleets and selective EV charging, with expansion tied to evidence and investment review.
 
-[![Complete strategy home with refining, distribution, technology and roadmap views](docs/readme-hero.png)](https://queenkm.github.io/ip-transition-strategy/)
+**[Open the presentation strategy brief](https://queenkm.github.io/ip-transition-strategy/#/strategy/brief)** · [Explore the group strategy](https://queenkm.github.io/ip-transition-strategy/) · [Run the fleet demo](https://queenkm.github.io/ip-transition-strategy/#/mobility/explore)
 
-## Live demo
+[![GitHub Pages workflow](https://github.com/QueenKM/ip-transition-strategy/actions/workflows/deploy.yml/badge.svg?branch=main)](https://github.com/QueenKM/ip-transition-strategy/actions/workflows/deploy.yml)
+![React](https://img.shields.io/badge/React-146470?style=flat-square&logo=react&logoColor=white)
+![TypeScript](https://img.shields.io/badge/TypeScript-24567B?style=flat-square&logo=typescript&logoColor=white)
+[![GitHub Pages](https://img.shields.io/badge/GitHub_Pages-193842?style=flat-square&logo=githubpages&logoColor=white)](https://queenkm.github.io/ip-transition-strategy/)
 
-**[Explore the group strategy](https://queenkm.github.io/ip-transition-strategy/)** · [Team input readiness](https://queenkm.github.io/ip-transition-strategy/#/workstreams) · [GitHub Pages workflow](.github/workflows/deploy.yml)
+[![IP strategy home with the strategic choices, roadmap, refining and distribution workstreams, and technology portfolio](docs/readme-hero.png)](https://queenkm.github.io/ip-transition-strategy/)
 
-## The challenge
+## Two choices for a 10–15-year strategy
 
-Develop a long-term sustainability strategy for Italiana Petroli in Italy. The university brief asks the group to connect refining and distribution and explain technology choices, timing, demand and investment constraints.
+| Proposed choice | Where IP starts | What would support expansion |
+| --- | --- | --- |
+| **Certified HVO for compatible fleets** | IP reports more than **170,000 tonnes of HVO released for consumption in FY2025**. Its existing fuel supply and distribution activities provide the starting point for assessing a fleet pilot. | Verified product certification and vehicle compatibility, contracted fleet volumes, fit with the distribution route and a viable delivered margin. |
+| **Selective EV charging** | IP reports **101 active IPlanet sites** and **376 active charge points** in its FY2025 charging table. | Evidence of local demand, site and operator rights, a viable grid connection and an investment case that holds up at lower utilisation. |
 
-## Complete strategy
+These are proposed choices for the group strategy. The figures describe IP’s reported FY2025 activity in the stated scopes. [FY2025 HVO releases, printed p. 84](https://www.italianapetroli.it/wp-content/uploads/2026/05/2025-Sustainability-Report.pdf#page=86) · [IPlanet charging, Table 23](https://www.italianapetroli.it/wp-content/uploads/2026/05/2025-Sustainability-Report.pdf#page=88) · [Technology portfolio](https://queenkm.github.io/ip-transition-strategy/#/strategy/portfolio)
+
+## Challenge and presentation
+
+The course brief calls for a **group PowerPoint presentation** and a **one-page executive summary** on IP’s long-term sustainability strategy. Use the strategy brief for the main argument, with the workstream evidence and decision gate available as technical annexes. The group’s speaking allocation, presentation duration and slide count remain provisional. Confirm executive-summary submission and speaking arrangements with the course team. [Course brief and assessment criteria](https://queenkm.github.io/ip-transition-strategy/#/strategy/evidence?tab=evidence&focus=E01) · [Presentation workstream](https://queenkm.github.io/ip-transition-strategy/#/workstreams/w8)
+
+1. **External change.** Identify the regulation, demand shift or competitive change that matters for IP. Cite its date, market and scope.
+2. **Strategic response.** Explain how the recommended choice would work across refining and distribution. Describe the proposed 10–15-year position and use the initial 0–3 years to establish evidence through bounded pilots.
+3. **Justification.** Compare alternatives using sourced benchmarks and qualitative economics, including investment intensity, supply or grid constraints, utilisation and downside risks. Mark missing investment metrics **No data**.
+
+The strategy uses IP’s dated disclosures as the operating baseline and its published decarbonisation roadmap as company context. Include SOCAR resources in an initiative only where evidence establishes IP’s access and decision rights. [IP’s published decarbonisation pathway](https://queenkm.github.io/ip-transition-strategy/#/strategy/evidence?tab=evidence&focus=ip-2025-decarbonisation-pathway) · [Acquisition perimeter](https://queenkm.github.io/ip-transition-strategy/#/strategy/evidence?tab=evidence&focus=E05)
+
+## Group strategy and workstreams
 
 ```mermaid
-flowchart TD
-  A["Context"] --> B["Refining"]
-  B --> C["Distribution"]
-  C --> D["Technology and economics"]
-  D --> E["Integrated strategy"]
-  E --> F["Adaptive roadmap"]
-  F --> G["Digital proof of concept"]
-  G --> H["Evidence-led decisions"]
+flowchart LR
+  A["Regulation, demand and competition"] --> B["Refining and distribution choices"]
+  B --> C["Technology, economics and risks"]
+  C --> D["Integrated strategy and roadmap"]
+  D --> E["Service prototype and decision evidence"]
 ```
 
-The platform gives all eight workstreams a place in the group solution. Workstream 7 links upstream analyses to strategic pillars, an adaptive roadmap, governance, measurement and a digital proof of concept. Workstream 8 holds the group-approved recommendation and presentation storyline once validated.
-
-## Workstreams 1–8
+[Workstream readiness](https://queenkm.github.io/ip-transition-strategy/#/workstreams) tracks received material, review status and outstanding inputs. W7 connects the group evidence to the strategy, roadmap and prototype. W8 collects the final recommendation, one-page summary and approved presentation storyline.
 
 | Workstream | Scope | Input status |
 | --- | --- | --- |
 | [W1](https://queenkm.github.io/ip-transition-strategy/#/workstreams/w1) | Regulation, Market & Demand | Supporting outline received. Formal input pending. |
 | [W2](https://queenkm.github.io/ip-transition-strategy/#/workstreams/w2) | Refining Current State & Benchmarking | Awaiting team input |
 | [W3](https://queenkm.github.io/ip-transition-strategy/#/workstreams/w3) | Refining Solutions | Awaiting team input |
-| [W4](https://queenkm.github.io/ip-transition-strategy/#/workstreams/w4) | Distribution Current State & Benchmarking | Draft received for review |
+| [W4](https://queenkm.github.io/ip-transition-strategy/#/workstreams/w4) | Distribution Current State & Benchmarking | Draft received 2 December 2026. Validation pending. |
 | [W5](https://queenkm.github.io/ip-transition-strategy/#/workstreams/w5) | Distribution Solutions | Awaiting team input |
 | [W6](https://queenkm.github.io/ip-transition-strategy/#/workstreams/w6) | Economics, Technology Maturity & Risks | Awaiting team input |
 | [W7](https://queenkm.github.io/ip-transition-strategy/#/workstreams/w7) | Integrated Strategy, Roadmap & Digital Decision Support | In development / available |
 | [W8](https://queenkm.github.io/ip-transition-strategy/#/workstreams/w8) | Executive Summary & Presentation | Awaiting team input |
 
-## Strategy integration status
+**Distribution evidence.** The received W4 draft frames the network and competitor comparison. Separately, IP’s FY2025 report records **4,575 points of sale** across IP, IPlanet and affiliated partners. Candidate-site demand, site rights, grid availability and economics remain **No data**. [Distribution workstream and supporting sources](https://queenkm.github.io/ip-transition-strategy/#/workstreams/w4)
 
-Each area identifies what is available, who must supply the next input and which decisions depend on it. Received drafts and final team conclusions are labelled by review status. Unavailable values display **No data**, and public evidence has its own scope and provenance. [Submission and validation guide](docs/TEAM_INPUT_GUIDE.md)
+### Integrated roadmap
 
-## Context
+| Horizon | Decision focus |
+| --- | --- |
+| **0–3 years** | Establish the baseline, confirm candidate sites and compatible fleets, and define the evidence needed for pilots. |
+| **3–7 years** | Consider replication after pilots demonstrate demand, reliability and viable economics. |
+| **7–15+ years** | Reassess the refining and distribution portfolio as regulation, technology and demand evolve. |
 
-Public and lecture references describe the regulation, market and competition relevant to the case. W1 is responsible for the applicable duties, demand scenarios, competitive findings and implications for IP.
+W3, W5 and W6 own the proposed technical choices and investment evidence. The portfolio records unavailable CAPEX, OPEX, ROI, NPV, payback, margin, hurdle rate and demand sensitivity as **No data**. [Integrated value chain](https://queenkm.github.io/ip-transition-strategy/#/strategy/value-chain) · [Integrated roadmap](https://queenkm.github.io/ip-transition-strategy/#/strategy/roadmap) · [Economics workstream](https://queenkm.github.io/ip-transition-strategy/#/workstreams/w6)
 
-## Refining
+## Live demo · From fleet request to investment review
 
-W2 includes the company-reported refining perimeter and historical Group energy and emission references. A refinery case still needs site-level baselines. W3 will assess the options and supply priorities, timing and rationale. [Refining context](https://queenkm.github.io/ip-transition-strategy/#/workstreams/w2) · [Refining solutions](https://queenkm.github.io/ip-transition-strategy/#/workstreams/w3)
+1. Open **Station Explorer** and choose **Open fleet demo** on the fictional **XTL-HVO fleet request** at Corridor forecourt.
+2. Select **Simulate fleet request**.
+3. Open **View strategic impact** to see how the signal appears next to the investment evidence.
 
-## Distribution
+The request is labelled **Illustrative or modelled value**. Contracted demand and human approval remain **No data**. The gate shows **Insufficient evidence** and links missing demand, regulation, infrastructure and economics evidence to the responsible workstreams. [Start the demo](https://queenkm.github.io/ip-transition-strategy/#/mobility/explore) · [Open the HVO decision gate](https://queenkm.github.io/ip-transition-strategy/#/strategy/gate?initiative=road-hvo-pilot) · [Governance](https://queenkm.github.io/ip-transition-strategy/#/strategy/governance)
 
-W4 contains a received draft and separately sourced network, market and competitor benchmarks. W5 will evaluate charging, fuels, station formats and customer and fleet services. [Distribution context](https://queenkm.github.io/ip-transition-strategy/#/workstreams/w4) · [Distribution solutions](https://queenkm.github.io/ip-transition-strategy/#/workstreams/w5)
-
-## Technology & economics
-
-The technology portfolio separates published context, draft assessments and validated team inputs. W6 owns the financial case, technology readiness and downside analysis. CAPEX, OPEX, ROI, NPV, payback, margin, hurdle rate and demand sensitivity currently show **No data**. [Technology portfolio](https://queenkm.github.io/ip-transition-strategy/#/strategy/portfolio) · [Economics workstream](https://queenkm.github.io/ip-transition-strategy/#/workstreams/w6)
-
-## Integrated roadmap
-
-The 0–3, 3–7 and 7–15+ year horizons provide a framework for deciding when to establish a case, replicate proven pilots and reconsider the portfolio. Validated W3, W5 and W6 inputs are needed to convert draft actions into case-specific decisions. [Integrated roadmap](https://queenkm.github.io/ip-transition-strategy/#/strategy/roadmap)
-
-## Digital proof of concept
-
-1. Open **Station Explorer** and find the fictional **XTL-HVO fleet request** at Corridor forecourt.
-2. Choose **Open fleet demo** and then **Simulate fleet request**.
-3. Select **View strategic impact** to see the demand signal alongside the investment evidence.
-
-The service design shows how a recommendation could reach a customer and create a signal for review. Locations, requests and service states are illustrative. [Start the demo](https://queenkm.github.io/ip-transition-strategy/#/mobility/explore)
-
-## Decision gate
-
-The simulated request appears as **Illustrative or modelled value**. Contracted demand and approval show **No data**, and the recommendation remains **Insufficient evidence**. The gate names the workstreams responsible for missing demand, regulatory, infrastructure and economic inputs. An accountable human approves any investment. [Investment decision gate](https://queenkm.github.io/ip-transition-strategy/#/strategy/gate?initiative=road-hvo-pilot)
+[![HVO decision gate showing the simulated fleet request, missing contracted demand and approval, and insufficient evidence](docs/screenshots/decision-gate.png)](docs/screenshots/decision-gate.png)
 
 ## Evidence by design
 
 | Classification | Meaning |
 | --- | --- |
 | **Verified fact** | Supported within the cited source’s scope and reporting period. |
-| **Team input** | Attributed to a named workstream with submission and review status. |
+| **Team input** | Attributed to a workstream with submission and review status. |
 | **Strategic recommendation** | Proposed action, priority or decision rule. |
 | **Assumption** | Premise that requires confirmation. |
 | **Illustrative or modelled value** | Fictional or modelled demonstration data. |
 | **No data** | Reliable evidence for the stated measure or conclusion is unavailable. |
 
-[Evidence register](https://queenkm.github.io/ip-transition-strategy/#/strategy/evidence?tab=evidence) · [Source records](src/data/sources.ts)
+[Evidence register](https://queenkm.github.io/ip-transition-strategy/#/strategy/evidence?tab=evidence) · [Team input register](https://queenkm.github.io/ip-transition-strategy/#/strategy/evidence?tab=team-inputs) · [Source records](src/data/sources.ts) · [Submission and validation guide](docs/TEAM_INPUT_GUIDE.md)
 
 ## Interface gallery
 
-These captures show the November walkthrough. The live platform includes the December source and workstream updates.
+[![Presentation strategy brief with proposed IP positioning, source benchmarks and uncertainty](docs/screenshots/strategy-brief.png)](https://queenkm.github.io/ip-transition-strategy/#/strategy/brief)
 
-[![Group strategy home with the full strategy flow and eight workstreams](docs/screenshots/strategy-home.png)](https://queenkm.github.io/ip-transition-strategy/)
-
-| Strategy and readiness | Team evidence and operating context |
+| Strategy and integration | Evidence and delivery |
 | --- | --- |
-| [![Workstream readiness](docs/screenshots/workstream-readiness.png)](docs/screenshots/workstream-readiness.png) **Workstream readiness** | [![Context with public and team evidence separated](docs/screenshots/context.png)](docs/screenshots/context.png) **Regulation, market and demand** |
-| [![Refining with input requirements](docs/screenshots/refining.png)](docs/screenshots/refining.png) **Refining** | [![Distribution with input requirements](docs/screenshots/distribution.png)](docs/screenshots/distribution.png) **Distribution** |
-| [![Technology portfolio](docs/screenshots/technology-portfolio.png)](docs/screenshots/technology-portfolio.png) **Technology portfolio** | [![Integrated strategy](docs/screenshots/integrated-strategy.png)](docs/screenshots/integrated-strategy.png) **Part 7 integration framework** |
-| [![Integrated roadmap](docs/screenshots/roadmap.png)](docs/screenshots/roadmap.png) **Integrated roadmap** | [![Station explorer with fictional services](docs/screenshots/station-explorer.png)](docs/screenshots/station-explorer.png) **Station explorer** |
-| [![Fleet journey after a fictional request](docs/screenshots/fleet-journey.png)](docs/screenshots/fleet-journey.png) **Fleet journey** | [![Decision gate after a fictional request](docs/screenshots/decision-gate.png)](docs/screenshots/decision-gate.png) **Decision gate** |
+| [![Group strategy home](docs/screenshots/strategy-home.png)](docs/screenshots/strategy-home.png) **Group strategy home** | [![Workstream readiness](docs/screenshots/workstream-readiness.png)](docs/screenshots/workstream-readiness.png) **Workstream readiness** |
+| [![Regulation, market and demand](docs/screenshots/context.png)](docs/screenshots/context.png) **Context** | [![Received distribution draft and verified sources](docs/screenshots/distribution.png)](docs/screenshots/distribution.png) **Distribution** |
+| [![Refining evidence and input requirements](docs/screenshots/refining.png)](docs/screenshots/refining.png) **Refining** | [![Technology portfolio](docs/screenshots/technology-portfolio.png)](docs/screenshots/technology-portfolio.png) **Technology portfolio** |
+| [![Integrated strategy](docs/screenshots/integrated-strategy.png)](docs/screenshots/integrated-strategy.png) **Integrated strategy** | [![Integrated value chain](docs/screenshots/value-chain.png)](docs/screenshots/value-chain.png) **Integrated value chain** |
+| [![Adaptive roadmap](docs/screenshots/roadmap.png)](docs/screenshots/roadmap.png) **Roadmap** | [![Conceptual architecture and data flow](docs/screenshots/architecture.png)](docs/screenshots/architecture.png) **Architecture** |
+| [![Station explorer showing fictional services](docs/screenshots/station-explorer.png)](docs/screenshots/station-explorer.png) **Station explorer** | [![Fleet journey after a simulated request](docs/screenshots/fleet-journey.png)](docs/screenshots/fleet-journey.png) **Fleet journey** |
 | [![KPI and evidence dashboard](docs/screenshots/evidence.png)](docs/screenshots/evidence.png) **KPI and evidence dashboard** | [![Team input register](docs/screenshots/team-inputs.png)](docs/screenshots/team-inputs.png) **Team input register** |
-| [![Conceptual architecture and data flow](docs/screenshots/architecture.png)](docs/screenshots/architecture.png) **Architecture** | [![Integrated value chain](docs/screenshots/value-chain.png)](docs/screenshots/value-chain.png) **Integrated value chain** |
 
-## Architecture
+## Architecture and local development
+
+The app uses React, TypeScript, Vite, React Router, CSS Modules and Lucide. Workstream, evidence and roadmap records live in TypeScript. Browser-session demo events appear alongside case evidence with a distinct classification. The gate applies transparent rules and records human approval separately. The conceptual AI layer describes possible future evidence synthesis, scenario and portfolio comparison, and gap detection. [System landscape](https://queenkm.github.io/ip-transition-strategy/#/strategy/architecture)
 
 ```mermaid
 flowchart TD
-  A["Eight typed workstream modules"] --> B["Source, evidence and input registers"]
-  B --> C["Group strategy, portfolio and roadmap"]
-  B --> D["Rule-based stage gate"]
-  D --> E["Human investment approval"]
-  F["Browser-session illustration"] --> G["Separate demo demand signal"]
-  G --> H["Gate display"]
-  D --> H
+  S["Cited sources and workstream inputs"] --> B["Strategy brief and roadmap"]
+  S --> G["Investment evidence checks"]
+  G --> H["Documented human approval"]
+  D["Browser-session demo request"] --> V["Illustrative demand signal"]
+  V --> P["Decision gate display"]
+  G --> P
 ```
-
-The React prototype uses static TypeScript records and browser-session demo events. The system landscape describes documented, required and future connections. Conceptual AI assistance covers evidence synthesis, scenario and portfolio comparison, and gap detection. The running gate uses transparent rules. [System landscape](https://queenkm.github.io/ip-transition-strategy/#/strategy/architecture) · [Governance](https://queenkm.github.io/ip-transition-strategy/#/strategy/governance)
-
-## Technology stack
-
-![React](https://img.shields.io/badge/React-17637A?style=flat-square&logo=react&logoColor=white)
-![TypeScript](https://img.shields.io/badge/TypeScript-234E75?style=flat-square&logo=typescript&logoColor=white)
-![Vite](https://img.shields.io/badge/Vite-584589?style=flat-square&logo=vite&logoColor=white)
-![React Router](https://img.shields.io/badge/React_Router-2B5574?style=flat-square&logo=reactrouter&logoColor=white)
-![GitHub Pages](https://img.shields.io/badge/GitHub_Pages-293E40?style=flat-square&logo=githubpages&logoColor=white)
-
-CSS Modules and Lucide support the interface. Hash-based routes and relative build assets support project-level GitHub Pages URLs.
-
-## Run locally
 
 Use Node.js 22.12 or later.
 
@@ -144,8 +128,8 @@ npm run lint
 npm run build
 ```
 
-Pushes to `main` run the existing deployment workflow. Manage the deployment source in **Settings → Pages → Build and deployment → Source → GitHub Actions**. Integrate submissions in `src/data/workstreams/` and update the shared records they support. [Team input guide](docs/TEAM_INPUT_GUIDE.md)
+Integrate submissions in `src/data/workstreams/` and update their linked evidence. The relative build assets and hash routes support project-level GitHub Pages URLs. Pushes to `main` use the existing workflow. Manage the Pages source in **Settings → Pages → Build and deployment → Source → GitHub Actions**. [Team input guide](docs/TEAM_INPUT_GUIDE.md) · [Deployment workflow](.github/workflows/deploy.yml)
 
 ## Academic disclaimer
 
-This is an independent university proof of concept. Italiana Petroli and its partners have not endorsed it. Demo locations, service availability, payments and requests are fictional and represent no actual IP operational data. Public evidence remains within the scope cited in the evidence register. The bundled Geist font retains its own licence. [Font licence](src/assets/geist-license.txt)
+This is an independent university proof of concept. Italiana Petroli and its partners have not endorsed it. Demo locations, services, payments and requests are fictional. Public evidence retains its stated source and scope. The bundled Geist font retains its licence. [About the prototype](https://queenkm.github.io/ip-transition-strategy/#/about) · [Font licence](src/assets/geist-license.txt)
