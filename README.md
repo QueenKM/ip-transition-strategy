@@ -4,7 +4,7 @@
 
 A university group strategy and decision-support prototype for Italiana Petroli in Italy. The proposed **10–15-year strategy** focuses on certified HVO for compatible fleets and selective EV charging, with expansion tied to evidence and investment review.
 
-**[Open the presentation strategy brief](https://queenkm.github.io/ip-transition-strategy/#/strategy/brief)** · [Explore the group strategy](https://queenkm.github.io/ip-transition-strategy/) · [Run the fleet demo](https://queenkm.github.io/ip-transition-strategy/#/mobility/explore)
+**[Open the presentation strategy brief](https://queenkm.github.io/ip-transition-strategy/#/strategy/brief)** · [Explore the group strategy](https://queenkm.github.io/ip-transition-strategy/) · [Run the fleet demo](https://queenkm.github.io/ip-transition-strategy/#/mobility/explore?carrier=Liquid+fuel&status=Pilot&audience=Fleet)
 
 [![GitHub Pages workflow](https://github.com/QueenKM/ip-transition-strategy/actions/workflows/deploy.yml/badge.svg?branch=main)](https://github.com/QueenKM/ip-transition-strategy/actions/workflows/deploy.yml)
 ![React](https://img.shields.io/badge/React-146470?style=flat-square&logo=react&logoColor=white)
@@ -69,11 +69,11 @@ W3, W5 and W6 own the proposed technical choices and investment evidence. The po
 
 ## Live demo · From fleet request to investment review
 
-1. Open **Station Explorer** and choose **Open fleet demo** on the fictional **XTL-HVO fleet request** at Corridor forecourt.
+1. Use **Try the HVO fleet demo** in the strategy brief to open the filtered **Station Explorer**. Choose **Open fleet demo** on the fictional **XTL-HVO fleet request** at Corridor forecourt.
 2. Select **Simulate fleet request**.
-3. Open **View strategic impact** to see how the signal appears next to the investment evidence.
+3. Open **View strategic impact** to see the signal next to the investment evidence. Use **See all decision checks** to review each requirement.
 
-The request is labelled **Illustrative or modelled value**. Contracted demand and human approval remain **No data**. The gate shows **Insufficient evidence** and links missing demand, regulation, infrastructure and economics evidence to the responsible workstreams. [Start the demo](https://queenkm.github.io/ip-transition-strategy/#/mobility/explore) · [Open the HVO decision gate](https://queenkm.github.io/ip-transition-strategy/#/strategy/gate?initiative=road-hvo-pilot) · [Governance](https://queenkm.github.io/ip-transition-strategy/#/strategy/governance)
+The request is labelled **Illustrative or modelled value**. Contracted demand and human approval remain **No data**. The gate shows **Insufficient evidence** and links missing demand, regulation, infrastructure and economics evidence to the responsible workstreams. To rehearse again, return to the service journey and select **Reset demo**. [Start the demo](https://queenkm.github.io/ip-transition-strategy/#/mobility/explore?carrier=Liquid+fuel&status=Pilot&audience=Fleet) · [Open the HVO decision gate](https://queenkm.github.io/ip-transition-strategy/#/strategy/gate?initiative=road-hvo-pilot) · [Governance](https://queenkm.github.io/ip-transition-strategy/#/strategy/governance)
 
 [![HVO decision gate showing the simulated fleet request, missing contracted demand and approval, and insufficient evidence](docs/screenshots/decision-gate.png)](docs/screenshots/decision-gate.png)
 
