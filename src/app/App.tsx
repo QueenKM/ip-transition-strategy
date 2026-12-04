@@ -1,22 +1,24 @@
+import { lazy } from 'react'
 import { Route, Routes } from 'react-router'
 import AppShell from '../components/layout/AppShell'
-import AboutPage from '../pages/AboutPage'
-import ArchitecturePage from '../pages/ArchitecturePage'
-import EvidenceDashboardPage from '../pages/EvidenceDashboardPage'
-import ExecutiveDashboardPage from '../pages/ExecutiveDashboardPage'
-import GovernancePage from '../pages/GovernancePage'
 import GroupHomePage from '../pages/GroupHomePage'
-import InvestmentGatePage from '../pages/InvestmentGatePage'
-import JourneyPage from '../pages/JourneyPage'
-import NotFoundPage from '../pages/NotFoundPage'
-import RoadmapPage from '../pages/RoadmapPage'
-import StationExplorerPage from '../pages/StationExplorerPage'
-import StrategyBriefPage from '../pages/StrategyBriefPage'
-import TechnologyPortfolioPage from '../pages/TechnologyPortfolioPage'
-import ValueChainPage from '../pages/ValueChainPage'
-import WorkstreamPage from '../pages/WorkstreamPage'
-import WorkstreamReadinessPage from '../pages/WorkstreamReadinessPage'
 import { routes } from './routes'
+
+const AboutPage = lazy(() => import('../pages/AboutPage'))
+const ArchitecturePage = lazy(() => import('../pages/ArchitecturePage'))
+const EvidenceDashboardPage = lazy(() => import('../pages/EvidenceDashboardPage'))
+const ExecutiveDashboardPage = lazy(() => import('../pages/ExecutiveDashboardPage'))
+const GovernancePage = lazy(() => import('../pages/GovernancePage'))
+const InvestmentGatePage = lazy(() => import('../pages/InvestmentGatePage'))
+const JourneyPage = lazy(() => import('../pages/JourneyPage'))
+const NotFoundPage = lazy(() => import('../pages/NotFoundPage'))
+const RoadmapPage = lazy(() => import('../pages/RoadmapPage'))
+const StationExplorerPage = lazy(() => import('../pages/StationExplorerPage'))
+const StrategyBriefPage = lazy(() => import('../pages/StrategyBriefPage'))
+const TechnologyPortfolioPage = lazy(() => import('../pages/TechnologyPortfolioPage'))
+const ValueChainPage = lazy(() => import('../pages/ValueChainPage'))
+const WorkstreamPage = lazy(() => import('../pages/WorkstreamPage'))
+const WorkstreamReadinessPage = lazy(() => import('../pages/WorkstreamReadinessPage'))
 
 export default function App() {
   return (

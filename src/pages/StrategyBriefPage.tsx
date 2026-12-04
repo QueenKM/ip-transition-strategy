@@ -1,6 +1,6 @@
 import { ArrowDownRight, ArrowRight, ArrowUpRight, ChevronDown, Fuel, Route, Zap } from 'lucide-react'
 import { Link } from 'react-router'
-import { routes } from '../app/routes'
+import { fleetDemoPath, routes } from '../app/routes'
 import { EvidenceBadge, RecordSources } from '../components/evidence/Evidence'
 import { strategicChoices, strategyBrief } from '../data/strategyBrief'
 import styles from './StrategyBriefPage.module.css'
@@ -13,7 +13,12 @@ export default function StrategyBriefPage() {
           <p className="eyebrow">Workstream 7 · Presentation brief</p>
           <h1 tabIndex={-1}>Strategic Choices for IP</h1>
           <p className={styles.positioning}>{strategyBrief.positioning}</p>
-          <EvidenceBadge type="STRATEGIC RECOMMENDATION" />
+          <div className={styles.heroActions}>
+            <EvidenceBadge type="STRATEGIC RECOMMENDATION" />
+            <Link className="button" to={fleetDemoPath}>
+              Try the HVO fleet demo <ArrowRight size={16} aria-hidden="true" />
+            </Link>
+          </div>
         </div>
         <aside className={styles.horizon} aria-label="Proposed planning horizon">
           <span>Proposed strategic horizon</span>
@@ -88,7 +93,7 @@ export default function StrategyBriefPage() {
 
       <div className={styles.next}>
         <Route size={22} aria-hidden="true" />
-        <p><strong>Implementation begins with a bounded pilot.</strong> The team can present the long-term direction and show how evidence determines whether to scale.</p>
+        <p><strong>Review the outstanding inputs before planning either pilot.</strong> Site and fleet evidence determine whether each case can proceed.</p>
         <Link className="button button-secondary" to={routes.workstreams}>Check team readiness</Link>
       </div>
     </div>

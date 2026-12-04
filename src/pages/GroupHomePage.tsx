@@ -2,6 +2,7 @@ import { ArrowRight, BookOpenCheck, Factory, Fuel, GitBranch, Layers3, Route, Sh
 import { Link } from 'react-router'
 import { routes, workstreamPath } from '../app/routes'
 import energyImage from '../assets/energy-intelligence.webp'
+import mobileEnergyImage from '../assets/energy-intelligence-mobile.webp'
 import { WorkstreamDirectory } from '../components/strategy/WorkstreamDirectory'
 import { workstreams } from '../data/workstreams'
 import styles from './GroupHomePage.module.css'
@@ -21,7 +22,10 @@ export default function GroupHomePage() {
   return (
     <div className={`page ${styles.home}`}>
       <section className={styles.hero} aria-labelledby="group-title">
-        <img src={energyImage} alt="" fetchPriority="high" className={styles.art} />
+        <picture>
+          <source media="(max-width: 470px)" srcSet={mobileEnergyImage} />
+          <img src={energyImage} alt="" fetchPriority="high" className={styles.art} />
+        </picture>
         <div className={styles.heroCaption}>Illustrative scene</div>
         <div className={styles.heroContent}>
           <p className="eyebrow">University group challenge · Italy</p>

@@ -15,6 +15,8 @@ export const routes = {
   about: '/about',
 } as const
 
+export const fleetDemoPath = `${routes.explore}?carrier=Liquid+fuel&status=Pilot&audience=Fleet`
+
 export function workstreamPath(workstream: number) {
   return `${routes.workstreams}/w${workstream}`
 }

@@ -537,6 +537,12 @@
   font-size: 0.875rem;
 }
 
+.signalActions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.625rem;
+}
+
 .signalLabel {
   display: flex;
   align-items: center;

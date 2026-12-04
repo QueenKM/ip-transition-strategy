@@ -24,6 +24,7 @@
   font-size: clamp(1.04rem, 1.85vw, 1.43rem);
   line-height: 1.38;
 }
+.heroActions { display: flex; flex-wrap: wrap; align-items: center; gap: .6rem 1rem; }
 .horizon {
   padding: clamp(.85rem, 2vw, 1.25rem);
   border: 1px solid #35564a;

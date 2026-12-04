@@ -1,7 +1,8 @@
 import {
-  ChevronRight, CircleCheck, CircleHelp, CircleMinus, ClipboardCheck, FileCheck, GitBranch, Radio,
+  ArrowDown, ChevronRight, CircleCheck, CircleHelp, CircleMinus, ClipboardCheck, FileCheck, GitBranch, Radio,
   ScanLine, ShieldAlert,
 } from 'lucide-react'
+import { useRef } from 'react'
 import { Link, useSearchParams } from 'react-router'
 import { DatumValue, DecisionBadge, EvidenceBadge, RecordSources } from '../components/evidence/Evidence'
 import { WorkstreamInputs } from '../components/evidence/WorkstreamInputs'
@@ -126,12 +127,14 @@ function DemandSignals({ events }: { events: readonly DemoEvent[] }) {
   )
 }
 
-function NextEvidence({ demand, economics, demandLabel, checks, nextAction }: {
+function NextEvidence({ demand, economics, demandLabel, checks, nextAction, missingCount, onShowChecks }: {
   demand: GateCheck | undefined
   economics: GateCheck | undefined
   demandLabel: string
   checks: readonly GateCheck[]
   nextAction: string
+  missingCount: number
+  onShowChecks: () => void
 }) {
   return (
     <section className={`panel ${styles.supportPanel} ${styles.nextEvidencePanel}`} aria-labelledby="next-evidence">
@@ -151,6 +154,12 @@ function NextEvidence({ demand, economics, demandLabel, checks, nextAction }: {
       {economics?.finding.value === null && (
         <div className={styles.gateEconomics}><strong>Economics · No data</strong><WorkstreamInputs compact requestIds={economics.finding.inputRequestIds} className={styles.gateInputLinks} /></div>
       )}
+      <div className={styles.checksSummary}>
+        {missingCount > 0 && <span>{missingCount} required {missingCount === 1 ? 'check needs' : 'checks need'} case evidence</span>}
+        <button type="button" className={styles.showChecks} onClick={onShowChecks}>
+          See all decision checks <ArrowDown size={16} aria-hidden="true" />
+        </button>
+      </div>
       {checks.length > 0 ? (
         <ul className={styles.nextEvidenceList}>
           {checks.map((check) => (
@@ -168,6 +177,7 @@ function NextEvidence({ demand, economics, demandLabel, checks, nextAction }: {
 export default function InvestmentGatePage() {
   const [query, setQuery] = useSearchParams()
   const { events } = useDemoSession()
+  const checksHeading = useRef<HTMLHeadingElement>(null)
   const requestedInitiative = query.get('initiative')
   const requestedStage = query.get('stage')
   const defaultInitiative = initiatives.find((item) => item.id === project.defaultInitiativeId) ?? initiatives[0]
@@ -182,6 +192,7 @@ export default function InvestmentGatePage() {
   const nextChecks = decision && decision.recommendation !== 'Pilot' && decision.recommendation !== 'Scale'
     ? gate?.checks.filter((check) => decision.decisiveCheckIds.includes(check.id)).slice(0, 2) ?? []
     : []
+  const missingCount = decision?.recommendation === 'Insufficient evidence' ? decision.decisiveCheckIds.length : 0
   const linkedTechnologies = technologies.filter((item) => initiative?.technologyIds.includes(item.id))
   const linkedRisks = risks.filter((item) => initiative?.riskIds.includes(item.id) || gate?.riskIds.includes(item.id))
   const dependencies = [...(initiative?.dependencies ?? []), ...(gate?.dependencies ?? [])]
@@ -261,6 +272,11 @@ export default function InvestmentGatePage() {
               demandLabel={initiative.id === 'road-hvo-pilot' ? 'Contracted demand' : 'Case demand readiness'}
               checks={nextChecks}
               nextAction={decision.nextAction}
+              missingCount={missingCount}
+              onShowChecks={() => {
+                checksHeading.current?.focus({ preventScroll: true })
+                checksHeading.current?.scrollIntoView()
+              }}
             />
           </div>
         </div>
@@ -270,7 +286,7 @@ export default function InvestmentGatePage() {
             <section className={`panel ${styles.supportPanel} ${styles.evidenceChain}`} aria-labelledby="decision-checks">
               <div className={styles.supportHeading}>
                 <GitBranch size={19} aria-hidden="true" />
-                <h2 id="decision-checks">Decision checks</h2>
+                <h2 id="decision-checks" className={styles.checksHeading} ref={checksHeading} tabIndex={-1}>Decision checks</h2>
               </div>
               <p className="muted">Each check shows the evidence and action needed for the {gate.stage} stage.</p>
               <ul className={styles.checkList}>

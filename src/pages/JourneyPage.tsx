@@ -22,6 +22,7 @@ export default function JourneyPage() {
   const [params] = useSearchParams()
   const { events, addEvent, resetDemo } = useDemoSession()
   const outcome = useRef<HTMLDivElement>(null)
+  const actionButton = useRef<HTMLButtonElement>(null)
   const serviceId = params.get('service') ?? demoJourneys[0]?.serviceId
   const service = stationServices.find((item) => item.id === serviceId)
   const journey = demoJourneys.find((item) => item.serviceId === serviceId)
@@ -83,6 +84,15 @@ export default function JourneyPage() {
     requestAnimationFrame(() => outcome.current?.focus())
   }
 
+  const resetControl = events.length > 0 && (
+    <button className="button button-secondary" type="button" onClick={() => {
+      resetDemo()
+      requestAnimationFrame(() => actionButton.current?.focus())
+    }}>
+      Reset demo
+    </button>
+  )
+
   return (
     <div className={`page ${styles.mobilityPage} ${styles.journeyPage}`}>
       <PageHeading
@@ -142,7 +152,10 @@ export default function JourneyPage() {
               <strong>{stageMessage}</strong>
               <p>See how Strategy Control receives the signal and which evidence the initiative still needs.</p>
             </div>
-            <Link className="button" to={initiativeLink}>View strategic impact</Link>
+            <div className={styles.signalActions}>
+              <Link className="button" to={initiativeLink}>View strategic impact</Link>
+              {resetControl}
+            </div>
           </>
         ) : stageMessage && <strong>{stageMessage}</strong>}
       </div>
@@ -205,7 +218,7 @@ export default function JourneyPage() {
 
           <div className={styles.journeyActions}>
             {activeAction && (
-              <button className="button" type="button" onClick={runAction}>
+              <button className="button" type="button" onClick={runAction} ref={actionButton}>
                 {activeAction === 'Payment simulated' && <CreditCard size={17} aria-hidden="true" />}
                 {actionLabel}
               </button>
@@ -218,11 +231,7 @@ export default function JourneyPage() {
                 View matching investment gate
               </Link>
             )}
-            {events.length > 0 && (
-              <button className="button button-secondary" type="button" onClick={resetDemo}>
-                Reset demo
-              </button>
-            )}
+            {!requestDone && resetControl}
           </div>
         </section>
       </div>

@@ -2,7 +2,7 @@ import {
   Activity, ArrowRightLeft, BookOpen, ChartNoAxesCombined, Compass, GitBranch, LayoutGrid,
   Layers3, ListChecks, Network, Route, ShieldCheck, Target, Waypoints,
 } from 'lucide-react'
-import { useEffect, useRef } from 'react'
+import { Suspense, useEffect, useLayoutEffect, useRef, type RefObject } from 'react'
 import { Link, NavLink, Outlet, useLocation } from 'react-router'
 import { routes } from '../../app/routes'
 import styles from './AppShell.module.css'
@@ -24,11 +24,31 @@ const mobilityNav = [
   { to: routes.journey, label: 'Service journey', Icon: ArrowRightLeft },
 ]
 
+function RouteContent({ mainRef }: { mainRef: RefObject<HTMLElement | null> }) {
+  const { pathname } = useLocation()
+  const previousPath = useRef(pathname)
+
+  useLayoutEffect(() => {
+    const heading = mainRef.current?.querySelector<HTMLElement>('h1')
+    const title = heading?.textContent?.trim().replace(/\s+/g, ' ')
+    document.title = title && pathname !== routes.home
+      ? `${title} | IP Sustainability Strategy`
+      : 'IP Long-Term Sustainability Strategy'
+
+    if (previousPath.current === pathname) return
+    previousPath.current = pathname
+    window.scrollTo(0, 0)
+    const target = heading ?? mainRef.current
+    target?.focus({ preventScroll: true })
+  }, [mainRef, pathname])
+
+  return <Outlet />
+}
+
 export default function AppShell() {
   const { pathname } = useLocation()
   const mainRef = useRef<HTMLElement>(null)
   const navigationRef = useRef<HTMLDivElement>(null)
-  const previousPath = useRef(pathname)
   const isMobility = pathname.startsWith('/mobility/')
   const isStrategy = pathname.startsWith('/strategy')
   const contextualNav = isMobility ? mobilityNav : isStrategy ? strategyNav : []
@@ -42,11 +62,6 @@ export default function AppShell() {
       navigation.scrollLeft += activeBounds.left - navBounds.left
         - (navBounds.width - activeBounds.width) / 2
     }
-    if (previousPath.current === pathname) return
-    previousPath.current = pathname
-    window.scrollTo(0, 0)
-    const target = mainRef.current?.querySelector<HTMLElement>('h1') ?? mainRef.current
-    target?.focus()
   }, [pathname])
 
   return (
@@ -89,7 +104,9 @@ export default function AppShell() {
         </nav>
       )}
       <main id="main-content" className={styles.main} ref={mainRef} tabIndex={-1}>
-        <Outlet />
+        <Suspense fallback={<p className="page" role="status">Loading page…</p>}>
+          <RouteContent mainRef={mainRef} />
+        </Suspense>
       </main>
       <footer className={styles.footer}>
         <div className={styles.footerInner}>
