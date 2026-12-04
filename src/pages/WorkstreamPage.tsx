@@ -13,6 +13,7 @@ import type { EvidenceItem, TeamContribution, WorkstreamTopic } from '../models/
 import NotFoundPage from './NotFoundPage'
 
 const frameworkLinks = [
+  { title: 'Strategic choices and rationale', to: routes.brief },
   { title: 'Strategic pillars', to: routes.strategy },
   { title: 'Integrated value chain', to: routes.valueChain },
   { title: 'Integrated roadmap', to: routes.roadmap },
@@ -24,7 +25,7 @@ const frameworkLinks = [
 ]
 
 const linkedViews: Readonly<Record<string, string>> = {
-  [routes.home]: 'Group strategy', [routes.strategy]: 'Integrated strategy', [routes.valueChain]: 'Integrated value chain',
+  [routes.home]: 'Group strategy', [routes.strategy]: 'Integrated strategy', [routes.brief]: 'Strategy brief', [routes.valueChain]: 'Integrated value chain',
   [routes.portfolio]: 'Technology portfolio', [routes.roadmap]: 'Integrated roadmap', [routes.gate]: 'Investment gate',
   [routes.evidence]: 'KPI and evidence dashboard', [routes.architecture]: 'Data architecture', [routes.explore]: 'Station explorer',
   [routes.journey]: 'Fleet and customer journey', [routes.governance]: 'Governance', [routes.about]: 'About the prototype',

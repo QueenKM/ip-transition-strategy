@@ -2,6 +2,7 @@ export const routes = {
   home: '/',
   workstreams: '/workstreams',
   strategy: '/strategy',
+  brief: '/strategy/brief',
   valueChain: '/strategy/value-chain',
   portfolio: '/strategy/portfolio',
   roadmap: '/strategy/roadmap',

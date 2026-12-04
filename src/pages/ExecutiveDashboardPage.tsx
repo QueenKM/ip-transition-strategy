@@ -62,8 +62,8 @@ export default function ExecutiveDashboardPage() {
           </h1>
           <p className={styles.heroSubtitle}>The proposed Part 7 framework connects refining, distribution and customer services to evidence-led investment review.</p>
           <div className={styles.heroLinks}>
-            <Link className="button" to={routes.valueChain}>
-              Explore the value chain <ArrowRight size={17} aria-hidden="true" />
+            <Link className="button" to={routes.brief}>
+              Explore the strategy brief <ArrowRight size={17} aria-hidden="true" />
             </Link>
             <Link className="button button-secondary" to={routes.roadmap}>View the roadmap</Link>
             <details className={styles.heroDisclosure}>

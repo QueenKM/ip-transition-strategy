@@ -10,6 +10,7 @@ import { roadmap } from '../data/roadmap'
 import { stationServices, stations } from '../data/services'
 import { sources } from '../data/sources'
 import { pillars, valueChains } from '../data/strategy'
+import { strategicChoices, strategyBrief } from '../data/strategyBrief'
 import { teamContributions } from '../data/team'
 import { technologies } from '../data/technologies'
 import type { Datum, RecordMeta } from '../models/strategy'
@@ -82,6 +83,16 @@ export function validateData(): string[] {
   const nodeIds = new Set(architectureNodes.map(({ id }) => id))
 
   references('Project default initiative', [project.defaultInitiativeId], initiativeIds)
+  unique('Strategic choices', strategicChoices)
+  const pilotInitiativeIds = new Set(gates.filter((gate) => gate.stage === 'Pilot').map(({ initiativeId }) => initiativeId))
+  for (const choice of strategicChoices) {
+    references(choice.id, [choice.initiativeId], pilotInitiativeIds)
+    references(choice.id, choice.evidenceIds, evidenceIds)
+    if (!evidence.some((item) => item.id === choice.signal.evidenceId && item.evidenceType === 'VERIFIED FACT')) {
+      issues.push(`${choice.id} needs a verified source for its displayed benchmark.`)
+    }
+  }
+  for (const assumption of strategyBrief.scope) references(assumption.title, assumption.evidenceIds, evidenceIds)
   for (const item of evidence) references(item.id, item.inputRequestIds, requestIds)
   for (const request of requests) {
     references(request.id, request.evidenceIds, evidenceIds)

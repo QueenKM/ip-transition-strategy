@@ -1,6 +1,6 @@
 import {
   Activity, ArrowRightLeft, BookOpen, ChartNoAxesCombined, Compass, GitBranch, LayoutGrid,
-  Layers3, ListChecks, Network, Route, ShieldCheck, Waypoints,
+  Layers3, ListChecks, Network, Route, ShieldCheck, Target, Waypoints,
 } from 'lucide-react'
 import { useEffect, useRef } from 'react'
 import { Link, NavLink, Outlet, useLocation } from 'react-router'
@@ -8,6 +8,7 @@ import { routes } from '../../app/routes'
 import styles from './AppShell.module.css'
 
 const strategyNav = [
+  { to: routes.brief, label: 'Strategy brief', Icon: Target },
   { to: routes.strategy, label: 'Integration', Icon: ChartNoAxesCombined },
   { to: routes.valueChain, label: 'Value chain', Icon: Waypoints },
   { to: routes.portfolio, label: 'Portfolio', Icon: Layers3 },

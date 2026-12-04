@@ -14,6 +14,8 @@ export const w1 = defineWorkstream({
     { kind: 'evidence', id: 'w1-regulatory-outline-intake' },
     { kind: 'evidence', id: 'w1-public-policy-targets' },
     { kind: 'evidence', id: 'w1-public-transport-targets' },
+    { kind: 'evidence', id: 'w1-public-industrial-rfnbo' },
+    { kind: 'evidence', id: 'w1-public-afir-roles' },
     { kind: 'evidence', id: 'w1-public-biofuel-eligibility' },
     { kind: 'evidence', id: 'w1-public-traceability' },
   ],
@@ -27,13 +29,15 @@ export const w1 = defineWorkstream({
       id: "regulation",
       title: "Regulatory conclusions",
       description: "Identify binding requirements and decision implications.",
-      publicContext: "Primary sources establish EU and Italian renewable transport rules and fuel traceability requirements. Lecture 3 distinguishes installation-level EU ETS from upstream ETS2. Applicability by IP entity, product and site requires case-level evidence.",
+      publicContext: "Primary sources establish separate renewable transport and industrial hydrogen accounting rules and fuel traceability requirements. AFIR distinguishes Member State corridor targets from public infrastructure duties. Lecture 3 distinguishes installation-level EU ETS from upstream ETS2. Applicability by IP entity, product and site requires case-level evidence.",
       evidenceIds: [
         "E02",
         "E03",
         "E16",
         "w1-public-policy-targets",
         "w1-public-transport-targets",
+        "w1-public-industrial-rfnbo",
+        "w1-public-afir-roles",
         "w1-public-biofuel-eligibility",
         "w1-public-traceability"
       ]

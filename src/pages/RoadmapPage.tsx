@@ -125,7 +125,7 @@ export default function RoadmapPage() {
       <PageHeading
         eyebrow="Strategy control"
         title="Integrated Roadmap"
-        description="The horizons organise the Part 7 draft from strategy launch. Refining, distribution and investment commitments depend on validated team inputs and human decisions."
+        description="The roadmap supports a proposed 10–15-year positioning. The first three years establish evidence for bounded pilots. Later phases depend on performance, validated team inputs and human decisions."
       >
         <Link className="button button-secondary" to={routes.evidence}>
           Review KPIs and evidence <ArrowUpRight size={16} aria-hidden="true" />

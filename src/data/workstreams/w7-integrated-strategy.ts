@@ -6,6 +6,7 @@ export const w7 = defineWorkstream({
   summary: "Connect the group evidence, strategic pillars, adaptive roadmap and proof of concept.",
   requirement: "Confirm cross-workstream assumptions, responsibility, approval roles and partner data rights before final group integration.",
   affectedRoutes: [
+    "/strategy/brief",
     "/strategy",
     "/strategy/value-chain",
     "/strategy/roadmap",
@@ -50,7 +51,7 @@ export const w7 = defineWorkstream({
       id: "integration",
       title: "Strategic integration and value chain",
       description: "Connect refining, distribution, customer services and feedback.",
-      publicContext: "The university brief requires coherence across refining and distribution.",
+      publicContext: "The presentation brief traces two proposed strategic choices from external change to the response, its qualitative rationale and the evidence required before investment.",
       evidenceIds: ["E01"]
     },
     {

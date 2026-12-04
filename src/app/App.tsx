@@ -11,6 +11,7 @@ import JourneyPage from '../pages/JourneyPage'
 import NotFoundPage from '../pages/NotFoundPage'
 import RoadmapPage from '../pages/RoadmapPage'
 import StationExplorerPage from '../pages/StationExplorerPage'
+import StrategyBriefPage from '../pages/StrategyBriefPage'
 import TechnologyPortfolioPage from '../pages/TechnologyPortfolioPage'
 import ValueChainPage from '../pages/ValueChainPage'
 import WorkstreamPage from '../pages/WorkstreamPage'
@@ -25,6 +26,7 @@ export default function App() {
         <Route path={routes.workstreams} element={<WorkstreamReadinessPage />} />
         <Route path={`${routes.workstreams}/:id`} element={<WorkstreamPage />} />
         <Route path={routes.strategy} element={<ExecutiveDashboardPage />} />
+        <Route path={routes.brief} element={<StrategyBriefPage />} />
         <Route path={routes.valueChain} element={<ValueChainPage />} />
         <Route path={routes.portfolio} element={<TechnologyPortfolioPage />} />
         <Route path={routes.roadmap} element={<RoadmapPage />} />

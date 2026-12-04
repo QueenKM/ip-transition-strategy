@@ -1,6 +1,7 @@
 import type { EvidenceItem, SourceDocument } from '../../models/strategy'
 
 const checkedOn = '2026-12-02'
+const legalScopeCheckedOn = '2026-12-04'
 
 export const w1Sources: readonly SourceDocument[] = [
   {
@@ -23,7 +24,7 @@ export const w1Sources: readonly SourceDocument[] = [
     fileName: null,
     publishedOn: '2018-12-21',
     effectiveOn: null,
-    checkedOn,
+    checkedOn: legalScopeCheckedOn,
   },
   {
     id: 'w1-italy-art16',
@@ -34,7 +35,7 @@ export const w1Sources: readonly SourceDocument[] = [
     fileName: null,
     publishedOn: '2026-01-20',
     effectiveOn: '2026-02-04',
-    checkedOn,
+    checkedOn: legalScopeCheckedOn,
   },
   {
     id: 'w1-co-processing',
@@ -114,6 +115,35 @@ export const w1Evidence: readonly EvidenceItem[] = [
     reportingPeriod: '2030 thresholds. Italian implementing decree effective 4 February 2026.',
     caveat: 'Supplier applicability, permitted counting factors and product pathways require separate assessment. These figures are legal requirements, with company baseline and performance reported separately when available.',
     impactOfGap: 'A product or carrier cannot be assigned a compliance value without an applicable definition and evidence of eligibility.',
+  },
+  {
+    ...verified,
+    id: 'w1-public-industrial-rfnbo',
+    title: 'Industrial RFNBO and hydrogen accounting scope',
+    description: 'RED Art. 22a(1) requires Member States to ensure a renewable fuel of non-biological origin (RFNBO) contribution of at least 42% by 2030 and 60% by 2035. The ratio compares the energy content of RFNBOs with the energy content of hydrogen for final energy and non-energy uses in industry. The denominator excludes hydrogen used as an intermediate for conventional transport fuels and biofuels, hydrogen made by decarbonising industrial residual gas when it replaces that same gas, and hydrogen produced as or derived from industrial by-products. The numerator excludes RFNBOs used as intermediates for conventional transport fuels and biofuels.',
+    source: [
+      { sourceId: 'w1-red-consolidated', locator: 'Art. 22a(1), fifth and sixth subparagraphs' },
+      { sourceId: 'w1-italy-art16', locator: 'Art. 9 inserting Art. 11-bis into Legislative Decree 199/2021, and Annex I §H of the amended decree' },
+    ],
+    evidenceIds: ['E07', 'E18', 'w1-public-transport-targets'],
+    scope: 'Member State targets for eligible industrial hydrogen use. Italy transposed the same thresholds and calculation boundary.',
+    reportingPeriod: '2030 and 2035 statutory thresholds',
+    caveat: 'The Italian decree provides for implementing measures. IP-specific applicability and qualifying site volumes are No data in the case. Transport intermediates have a separate accounting pathway.',
+    impactOfGap: 'Identify the relevant operator and map hydrogen inputs and end uses before estimating regulatory exposure or product eligibility.',
+    lastUpdated: legalScopeCheckedOn,
+  },
+  {
+    ...verified,
+    id: 'w1-public-afir-roles',
+    title: 'AFIR corridor targets and public infrastructure duties',
+    description: 'AFIR Articles 3, 4 and 6 require Member States to ensure the specified deployment of public light-duty charging, heavy-duty charging and hydrogen refuelling infrastructure. The corridor rules vary by network, vehicle class, date and derogation. Article 5 separately requires public charging operators to offer ad hoc charging and meet applicable payment and pricing rules. Article 20 assigns applicable public infrastructure data duties to operators or to owners under the relevant arrangements.',
+    source: [{ sourceId: 'afir', locator: 'Arts. 3–6 and 20' }],
+    evidenceIds: ['E03', 'w4-public-policy-scope'],
+    scope: 'Member State deployment requirements and distinct obligations for operators or owners of publicly accessible infrastructure',
+    reportingPeriod: 'AFIR’s phased implementation schedule',
+    caveat: 'An IP site assessment requires the specific corridor, infrastructure type, operator or owner role and applicable arrangements.',
+    impactOfGap: 'Separate corridor screening from applicable requirements for ad hoc access, payment, pricing and service data at a candidate site.',
+    lastUpdated: legalScopeCheckedOn,
   },
   {
     ...verified,

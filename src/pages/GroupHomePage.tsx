@@ -29,7 +29,7 @@ export default function GroupHomePage() {
           <p className={styles.subtitle}>Refining × Distribution × Multi-Energy Mobility</p>
           <p className={styles.descriptor}>Interactive Group Strategy &amp; Decision-Support Prototype</p>
           <div className={styles.heroActions}>
-            <Link className="button" to={workstreamPath(1)}>Start with the context</Link>
+            <Link className="button" to={routes.brief}>Explore the strategy brief</Link>
             <Link className="button-secondary" to={routes.workstreams}><Workflow size={17} aria-hidden="true" /> View team readiness</Link>
           </div>
         </div>
