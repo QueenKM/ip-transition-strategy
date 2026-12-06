@@ -7,6 +7,7 @@ import { Link, useSearchParams } from 'react-router'
 import { DatumValue, DecisionBadge, EvidenceBadge, RecordSources } from '../components/evidence/Evidence'
 import { WorkstreamInputs } from '../components/evidence/WorkstreamInputs'
 import { PageHeading } from '../components/layout/PageHeading'
+import { DecisionSpotlight } from '../components/strategy/DecisionSpotlight'
 import { gates } from '../data/gates'
 import { initiatives } from '../data/initiatives'
 import { project } from '../data/project'
@@ -235,6 +236,16 @@ export default function InvestmentGatePage() {
       {!initiative || !gate || !decision ? (
         <p className={`panel ${styles.empty}`}>No data for the selected initiative or decision stage.</p>
       ) : <>
+        {initiative.id === 'road-hvo-pilot' && gate.stage === 'Pilot'
+          && decision.recommendation === 'Insufficient evidence'
+          && decision.decisiveCheckIds.includes('demandReadiness') && missingCount > 1 && (
+          <DecisionSpotlight
+            hasFleetRequest={initiativeEvents.some(({ action }) => action === 'Fleet request simulated')}
+            otherMissingChecks={gate.checks.filter(({ id }) =>
+              id !== 'demandReadiness' && decision.decisiveCheckIds.includes(id),
+            ).map(({ title }) => title)}
+          />
+        )}
         <div className={styles.gateSynopsis}>
           <section className={styles.gateSummary} data-recommendation={decision.recommendation} aria-labelledby="gate-result" aria-live="polite">
             <div className={styles.gateVerdict}>

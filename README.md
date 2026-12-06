@@ -73,11 +73,12 @@ W3, W5 and W6 own the proposed technical choices and investment evidence. The po
 
 1. Use **Try the HVO fleet demo** in the strategy brief to open the filtered **Station Explorer**. Choose **Open fleet demo** on the fictional **XTL-HVO fleet request** at Corridor forecourt.
 2. Select **Simulate fleet request**.
-3. Open **View strategic impact** to see the signal next to the investment evidence. Use **See all decision checks** to review each requirement.
+3. Open **View strategic impact** to see the presentation spotlight above the existing decision gate.
+4. Select **What would change the decision?** to preview a hypothetical signed volume commitment. Only demand is addressed in the illustration; the other evidence gaps, recorded verdict and approval are unchanged. Compare HVO and EV at the same fictional site and finish on **What IP should do next**. Use **See all decision checks** for the underlying requirements.
 
 The request is labelled **Illustrative or modelled value**. Contracted demand and human approval remain **No data**. The gate shows **Insufficient evidence** and links missing demand, regulation, infrastructure and economics evidence to the responsible workstreams. To rehearse again, return to the service journey and select **Reset demo**. [Start the demo](https://queenkm.github.io/ip-transition-strategy/#/mobility/explore?carrier=Liquid+fuel&status=Pilot&audience=Fleet) · [Open the HVO decision gate](https://queenkm.github.io/ip-transition-strategy/#/strategy/gate?initiative=road-hvo-pilot) · [Governance](https://queenkm.github.io/ip-transition-strategy/#/strategy/governance)
 
-[![HVO decision gate showing the simulated fleet request, missing contracted demand and approval, and insufficient evidence](docs/screenshots/decision-gate.png)](docs/screenshots/decision-gate.png)
+[![Decision gate detail view below the presentation spotlight: illustrative demand, missing case evidence and approval](docs/screenshots/decision-gate.png)](docs/screenshots/decision-gate.png)
 
 ## Evidence by design
 

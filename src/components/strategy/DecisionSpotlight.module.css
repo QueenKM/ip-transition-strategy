@@ -1,0 +1,160 @@
+.spotlight {
+  display: grid;
+  gap: clamp(0.9rem, 2vw, 1.4rem);
+  margin: 0 0 1.35rem;
+  padding: clamp(1.05rem, 3.2vw, 2.45rem);
+  overflow: hidden;
+  border: 1px solid #264a60;
+  border-radius: 22px;
+  background:
+    radial-gradient(ellipse at 99% 0%, #15465a 0%, transparent 58%),
+    linear-gradient(130deg, #10243b 0%, #132d41 66%, #1a384b 100%);
+  box-shadow: 0 16px 38px #091a2c25;
+  color: #f5fbff;
+}
+
+.intro, .scenarioTitle {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.8rem 1.35rem;
+}
+
+.eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  margin: 0;
+  color: #9ee8d7;
+  font-size: 0.72rem;
+  font-weight: 720;
+  line-height: 1.5;
+  letter-spacing: 0.105em;
+  text-transform: uppercase;
+}
+
+.spotlight .intro h2 {
+  margin: 0.3rem 0 0.35rem;
+  color: #f5fbff;
+  font-size: clamp(1.32rem, 3vw, 2.28rem);
+  line-height: 1.09;
+  letter-spacing: -0.035em;
+}
+
+.lead, .unresolved {
+  margin: 0;
+  color: #d3e2ef;
+  font-size: 0.92rem;
+  line-height: 1.5;
+}
+
+.verdict, .scenarioTag {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  max-width: 100%;
+  border-radius: 999px;
+  padding: 0.38rem 0.7rem;
+  background: #ffe4a718;
+  border: 1px solid #ffe4a751;
+  color: #ffe4a7;
+  font-size: 0.73rem;
+  font-weight: 680;
+}
+
+.verdict > span {
+  width: 0.42rem;
+  height: 0.42rem;
+  flex: 0 0 auto;
+  border-radius: 50%;
+  background: #ffcd70;
+}
+
+.timeline, .takeaway ol {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.6rem;
+}
+
+.timeline li {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.65rem;
+  padding: 0.7rem 0.8rem;
+  border: 1px solid #98cbe145;
+  border-radius: 11px;
+  background: #091a2c4f;
+}
+
+.timeline svg, .compare svg { color: #9ee8d7; flex: 0 0 auto; margin-top: 0.12rem; }
+.timeline span, .delta span, .compare span, .takeaway span { display: block; color: #c3d6e5; }
+.timeline span, .delta span { font-size: 0.74rem; margin-bottom: 0.1rem; }
+.timeline strong, .compare strong, .takeaway strong { color: #f5fbff; font-size: 0.89rem; }
+
+.reveal {
+  display: inline-flex;
+  justify-self: start;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.7rem;
+  min-height: 44px;
+  max-width: 100%;
+  padding: 0.55rem 0.95rem;
+  border: 1px solid #93e8d2;
+  border-radius: 10px;
+  color: #10243b;
+  background: #a4efdc;
+  font: inherit;
+  font-size: 0.9rem;
+  font-weight: 730;
+  line-height: 1.3;
+  text-align: left;
+  cursor: pointer;
+}
+
+.reveal:hover { background: #ccfaef; }
+.reveal:focus-visible { outline: 3px solid #fff; outline-offset: 4px; }
+.reveal svg { flex: 0 0 auto; }
+.reveal[aria-expanded='true'] svg { transform: rotate(180deg); }
+
+.scenario {
+  display: grid;
+  gap: 0.85rem;
+  padding-top: 1rem;
+  border-top: 1px solid #98cbe145;
+}
+
+.scenario[hidden] { display: none; }
+.scenarioTitle h3 { margin: 0.22rem 0 0; color: #f5fbff; font-size: clamp(1.08rem, 2.2vw, 1.48rem); line-height: 1.2; }
+.scenarioTag { color: #d8cafd; background: #b19cf321; border-color: #b19cf36b; }
+
+.delta {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  align-items: center;
+  gap: clamp(0.35rem, 1.45vw, 0.75rem);
+}
+
+.delta > div { padding: 0.55rem 0.75rem; border: 1px solid #98cbe145; border-radius: 10px; }
+.delta > div:last-child { background: #876fd320; border-color: #b19cf36b; }
+.delta > svg { color: #c6b7ef; }
+.delta strong { color: #f5fbff; font-size: 0.9rem; }
+
+.compare, .takeaway { padding: 0.8rem; border-radius: 11px; background: #091a2c60; }
+.compare { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.55rem 1rem; }
+.compare h4 { grid-column: 1 / -1; margin: 0; color: #f5fbff; font-size: 0.95rem; }
+.compare > div { display: flex; gap: 0.6rem; }
+.compare p, .closing { margin: 0; }
+.compare span, .takeaway span { font-size: 0.81rem; line-height: 1.45; }
+.takeaway ol { margin: 0.4rem 0 0; }
+.closing { margin-top: 0.65rem; padding-top: 0.6rem; border-top: 1px solid #98cbe145; color: #b1f2e3; font-weight: 700; font-size: 0.9rem; }
+
+@media (max-width: 650px) {
+  .spotlight { border-radius: 15px; }
+  .timeline, .compare, .takeaway ol { grid-template-columns: 1fr; }
+  .timeline li { padding: 0.5rem 0.65rem; }
+}
