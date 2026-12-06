@@ -28,7 +28,7 @@ export const w5 = defineWorkstream({
       'Site tiers: A motorway and freight corridors; B urban and high-traffic sites; C regional and rural sites.',
       'Offer matrix: eligible HVO and bio-blends at A/B/C; fast charging, retail and fleet services at selected A/B; bio-LNG or CNG on selected A freight routes; hydrogen later, for a contracted pilot only.',
       'Draft timing: 2027–29 build the base; 2030–34 expand only where the evidence supports it; 2035–40 adapt the product mix and reassess weaker tier C sites annually.',
-      'The draft cites ETS2 from 2028, the 2035 vehicle-law outcome and confirmed truck orders as planning signals. About €180,000 and near 14% utilisation are charger economics assumptions, not deployment thresholds.',
+      'The draft cites ETS2 from 2028, the 2035 vehicle-law outcome and confirmed truck orders as planning signals. The illustrative charger case assumes around €180,000 capex, €0.25/kWh margin and €19,000 annual operating costs. The team reports break-even near 14% utilisation; this is not a deployment threshold.',
     ],
     recommendations: [
       'Screen bounded pilots before any wider rollout. Require eligible fuel, compatible vehicles, delivered margin and buyer demand for HVO.',
