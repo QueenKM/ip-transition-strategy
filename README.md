@@ -47,15 +47,17 @@ flowchart LR
 | Workstream | Scope | Input status |
 | --- | --- | --- |
 | [W1](https://queenkm.github.io/ip-transition-strategy/#/workstreams/w1) | Regulation, Market & Demand | Supporting outline received. Formal input pending. |
-| [W2](https://queenkm.github.io/ip-transition-strategy/#/workstreams/w2) | Refining Current State & Benchmarking | Awaiting team input |
+| [W2](https://queenkm.github.io/ip-transition-strategy/#/workstreams/w2) | Refining Current State & Benchmarking | Draft received 6 December 2026. Validation pending. |
 | [W3](https://queenkm.github.io/ip-transition-strategy/#/workstreams/w3) | Refining Solutions | Awaiting team input |
 | [W4](https://queenkm.github.io/ip-transition-strategy/#/workstreams/w4) | Distribution Current State & Benchmarking | Draft received 2 December 2026. Validation pending. |
-| [W5](https://queenkm.github.io/ip-transition-strategy/#/workstreams/w5) | Distribution Solutions | Awaiting team input |
+| [W5](https://queenkm.github.io/ip-transition-strategy/#/workstreams/w5) | Distribution Solutions | Draft received 6 December 2026. Validation pending. |
 | [W6](https://queenkm.github.io/ip-transition-strategy/#/workstreams/w6) | Economics, Technology Maturity & Risks | Awaiting team input |
 | [W7](https://queenkm.github.io/ip-transition-strategy/#/workstreams/w7) | Integrated Strategy, Roadmap & Digital Decision Support | In development / available |
 | [W8](https://queenkm.github.io/ip-transition-strategy/#/workstreams/w8) | Executive Summary & Presentation | Awaiting team input |
 
 **Distribution evidence.** The received W4 draft frames the network and competitor comparison. Separately, IP’s FY2025 report records **4,575 points of sale** across IP, IPlanet and affiliated partners. Candidate-site demand, site rights, grid availability and economics remain **No data**. [Distribution workstream and supporting sources](https://queenkm.github.io/ip-transition-strategy/#/workstreams/w4)
+
+W2’s draft contributes a refinery peer shortlist and demand and risk hypotheses. W5’s draft adds A/B/C site tiers and a calendar roadmap for distribution. Its €180,000 and 14% examples remain assumptions and do not enter the pilot decision gate.
 
 ### Integrated roadmap
 

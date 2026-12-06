@@ -1,3 +1,4 @@
+import { w2w5ReceivedOn } from '../submissions/w2-w5-team-evidence'
 import { defineWorkstream } from './shared'
 
 export const w5 = defineWorkstream({
@@ -13,15 +14,58 @@ export const w5 = defineWorkstream({
     "/mobility/journey"
   ],
   affectedRecords: [],
+  submission: {
+    summary: 'The Part 5 draft proposes five offers by customer needs and site tier, with calendar phases and conditional scaling. Its charger economics are assumptions, not verified IP economics.',
+    dateReceived: w2w5ReceivedOn,
+    lastUpdated: w2w5ReceivedOn,
+    lastValidated: null,
+    sources: [
+      { sourceId: 'w5-draft-source', locator: 'Slide 1 · Offers by segment and tier' },
+      { sourceId: 'w5-draft-source', locator: 'Slide 2 · Calendar roadmap, triggers and assumptions' },
+    ],
+    evidenceIds: ['w5-draft-site-offers', 'w5-draft-distribution-phases', 'w5-assumption-charger-economics', 'w5-public-iplanet-2032'],
+    keyFindings: [
+      'Site tiers: A motorway and freight corridors; B urban and high-traffic sites; C regional and rural sites.',
+      'Offer matrix: eligible HVO and bio-blends at A/B/C; fast charging, retail and fleet services at selected A/B; bio-LNG or CNG on selected A freight routes; hydrogen later, for a contracted pilot only.',
+      'Draft timing: 2027–29 build the base; 2030–34 expand only where the evidence supports it; 2035–40 adapt the product mix and reassess weaker tier C sites annually.',
+      'The draft cites ETS2 from 2028, the 2035 vehicle-law outcome and confirmed truck orders as planning signals. About €180,000 and near 14% utilisation are charger economics assumptions, not deployment thresholds.',
+    ],
+    recommendations: [
+      'Screen bounded pilots before any wider rollout. Require eligible fuel, compatible vehicles, delivered margin and buyer demand for HVO.',
+      'Test site rights, grid connection, tariffs and repeat utilisation before scaling charging. Use three demand cases once their assumptions are supplied.',
+      'Review rural sites individually; phase later investments by confirmed fleet orders, annual demand review and commercial fit.',
+    ],
+  },
+  assumptions: ['w5-assumption-charger-economics'],
+  missingData: [
+    'Named sites by tier, operator rights, grid lead time and delivered connection cost',
+    'Fleet orders, candidate-site utilisation and the denominator for the draft’s 14% figure',
+    'Site economics and quantified assumptions for the three demand cases',
+    'Verified compatible product supply and unit margins',
+  ],
   unresolvedQuestions: [
     "Which places and fleets can support comparable pilot evidence?",
     "How will operator rights, compatibility and data access be verified?"
   ],
   topics: [
     {
+      id: 'draft-calendar-phases',
+      title: 'Draft distribution phases and scale triggers',
+      description: 'Compare the submitted calendar phases with the integrated case roadmap.',
+      finding: '2027–29: screen eligible fuels and strongest A/B sites. 2030–34: expand proven sites and consider gas where fleet orders support it. 2035–40: review the mix annually, with hydrogen conditional on compatible, committed fleets.',
+      findingEvidenceIds: ['w5-draft-distribution-phases', 'w5-assumption-charger-economics'],
+      affectedRecords: [
+        { kind: 'phase', id: 'near-term' },
+        { kind: 'phase', id: 'medium-term' },
+        { kind: 'phase', id: 'long-term' },
+      ],
+    },
+    {
       id: "ev",
       title: "EV charging",
       description: "Assess public charging format and site selection.",
+      finding: 'The draft recommends selected A/B sites first, subject to grid access, demand and unit economics; test smaller chargers at eligible tier C locations individually.',
+      findingEvidenceIds: ['w5-draft-site-offers', 'w5-assumption-charger-economics', 'w5-public-iplanet-2032'],
       publicContext: "The FY2025 report separates IPlanet sites from charging points. Lecture 4 relates AC and DC charging design to vehicle acceptance power, dwell time and connection requirements.",
       evidenceIds: [
         "E03",
