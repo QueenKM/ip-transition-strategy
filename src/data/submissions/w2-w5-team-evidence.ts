@@ -88,8 +88,9 @@ export const w2w5Evidence: readonly EvidenceItem[] = [
     source: [{ sourceId: 'w5-draft-source', locator: 'Slide 2 and speaker notes · Charger capex, margin, annual operating costs and illustrative break-even' }],
     scope: 'Team modelling assumptions only; none is a measured IP site input or a gate threshold',
     reportingPeriod: 'Draft received 6 December 2026',
-    caveat: 'The 14% result has not been independently reproduced. Confirm the utilisation denominator, connector power and energy delivered, the margin and operating-cost boundaries, and the investment horizon and treatment of upfront costs before applying it to any site.',
+    caveat: 'W6 reproduces the 14% as a share of annual nameplate energy under specific assumptions, not as measured charging time. Use actual connector output, uptime, energy delivered, costs and margin for any site case.',
     inputRequestIds: ['ws5-input', 'ws6-input'],
+    evidenceIds: ['w6-model-charger'],
     impactOfGap: 'Construct a candidate-site sensitivity model before using an investment trigger.',
   },
 ]

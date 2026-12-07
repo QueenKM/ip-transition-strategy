@@ -1,0 +1,65 @@
+import type { EvidenceItem, SourceDocument } from '../../models/strategy'
+
+export const w6ReceivedOn = '2026-12-07'
+export const w6Source = (locator: string) => ({ sourceId: 'w6-draft-source', locator })
+const dates = { publishedOn: null, effectiveOn: null, checkedOn: w6ReceivedOn } as const
+export const w6Sources: readonly SourceDocument[] = [
+  { ...dates, id: 'w6-draft-source', title: 'Part 6 · Economics and strategic rationale',
+    publisher: 'Group 12', kind: 'Team submission', url: null, fileName: null },
+  { ...dates, id: 'w6-interpath-reference', title: 'European EV Charging', publisher: 'Interpath',
+    kind: 'Market or technical reference', url: 'https://interpath.com/wp-content/uploads/2026/05/European-EV-Charging.pdf', fileName: null },
+  { ...dates, id: 'w6-eib-snam-reference', title: 'SNAM LNG CNG Stations · Environmental and Social Data Sheet',
+    publisher: 'European Investment Bank', kind: 'Market or technical reference',
+    url: 'https://www.eib.org/attachments/registers/80794062.pdf', fileName: null },
+  { ...dates, id: 'w6-aalto-reference', title: 'Cost Competitiveness of Using Novel Vegetable Oils in Renewable Fuel Production',
+    publisher: 'Alexandra Ilmoni · Aalto University', kind: 'Market or technical reference',
+    url: 'https://www.finna.fi/Record/aaltodoc.123456789_138738?lng=en-gb', fileName: null },
+]
+const common = {
+  owner: 'Workstream 6', timeHorizon: null, dependencies: [], assumptions: [],
+  lastUpdated: w6ReceivedOn, evidenceIds: [], inputRequestIds: ['ws6-input'],
+} as const
+const draft = { ...common, status: 'Pending', evidenceType: 'TEAM INPUT', reportingPeriod: 'Draft received 7 December 2026' } as const
+export const w6Evidence: readonly EvidenceItem[] = [
+  { ...draft, id: 'w6-draft-capital', title: 'W6 draft · Two-stage capital envelope',
+    description: '2026–29: €195–375m (€85–175m refining; €110–200m stations). 2030–34: €600–1,010m conditional (€360–600m HVO/SAF unit; €210–350m charging expansion; €30–60m for freight gas, services and SAF logistics). Combined range: approximately €0.8–1.4bn.',
+    source: [w6Source('Slide 1 and notes · Programme phasing and capex breakdown')],
+    scope: 'Team estimates for the 2026–34 programme, not an approved budget',
+    caveat: 'The 150 first charging sites and expansion to 500+ stations are draft planning assumptions, not operating counts. The historical investment comparison does not establish affordability.',
+    impactOfGap: 'Reconcile scope, financing capacity, installation quotes and the W5 and W7 timelines before budgeting.' },
+  { ...draft, id: 'w6-draft-scenarios', title: 'W6 draft · Three demand scenarios and release conditions',
+    description: 'The draft tests slower transition, base case and faster electrification. It prioritises efficiency, HVO co-processing and refinery hydrogen for screening. The charging case improves under faster electrification; the HVO/SAF unit requires signed buyers and confirmed credit value; freight gas depends on fleet orders.',
+    source: [w6Source('Slide 2 and notes · Scenario tests and commitment conditions')],
+    scope: 'Directional scenario results and proposed conditions for review',
+    caveat: 'The slides do not establish case-level NPV, signed offtake, incentive eligibility, ordered vehicles or approved hurdle rates.',
+    impactOfGap: 'Obtain scoped cash flows, metered demand, contract evidence and actual review criteria.' },
+  { ...draft, id: 'w6-draft-fuel-costs', title: 'W6 draft · Indicative fuel and infrastructure costs',
+    description: 'The draft compares HVO production at €750–980/t with €429/t for fossil diesel, an implied gap of about €320–550/t. It proposes screening a 300–500 kt/year HVO/SAF unit and uses €0.5m as an illustrative freight-gas station cost.',
+    source: [w6Source('Slides 1–2 and notes · Throughput, fuel price comparison and station cost')],
+    evidenceIds: ['w6-aalto-context', 'w6-eib-context'],
+    scope: 'Order-of-magnitude draft inputs; no supplier quote or IP operating cost',
+    caveat: 'Confirm periods, cost boundaries, eligibility, feedstock and credit value. The EIB project is a historic natural-gas benchmark, not a quote or emissions case for IP biomethane.',
+    impactOfGap: 'Check the applicable certification and credit value against dated, comparable delivered costs and offtake.' },
+  { ...common, id: 'w6-model-charger', title: 'W6 model · Reproduced charger break-even',
+    status: 'Available', evidenceType: 'ILLUSTRATIVE OR MODELLED VALUE', reportingPeriod: 'W6 draft assumptions as of 7 December 2026',
+    description: 'At €180,000 capex, €19,000 annual costs, €0.25/kWh margin and 8% over 10 years, annual capital recovery is about €26,825. Adding annual costs and dividing by the margin gives about 183 MWh/year, or 14% of 150 kW × 8,760 hours.',
+    source: [w6Source('Slide 2 speaker notes · Break-even assumptions'),
+      { sourceId: 'w6-interpath-reference', locator: 'Figures 2–3 · Comparable assumptions and effective power caveat' }],
+    scope: 'Nameplate energy utilisation, not observed parking or charging time',
+    caveat: 'Effective delivered power, uptime, tariffs and actual throughput change the result. The 8% and ten-year life are model assumptions, not approved IP thresholds.',
+    impactOfGap: 'Rebuild with candidate-site costs and metered data before any investment decision.' },
+  { ...common, id: 'w6-eib-context', title: 'EIB · Historical Snam CNG/LNG programme',
+    status: 'Available', evidenceType: 'VERIFIED FACT', reportingPeriod: '2018 project appraisal',
+    description: 'EIB assessed a Snam project for 110 CNG sites in Italy, nine also planned to distribute LNG.',
+    source: [{ sourceId: 'w6-eib-snam-reference', locator: 'Page 1 · Project description' }],
+    scope: 'Snam project appraisal; not operating results or a comparable cost quote',
+    caveat: 'Not evidence of IP site cost, low-carbon fuel eligibility or demand.',
+    impactOfGap: 'Obtain site quotes, permits, fuel pathway and contracted fleet use.' },
+  { ...common, id: 'w6-aalto-context', title: 'Aalto thesis · Feedstock cost sensitivity',
+    status: 'Available', evidenceType: 'ILLUSTRATIVE OR MODELLED VALUE', reportingPeriod: '2025 thesis',
+    description: 'The thesis models how feedstock prices, land costs and co-product revenues affect the economics of co-fed HVO.',
+    source: [{ sourceId: 'w6-aalto-reference', locator: 'Abstract and modelling results' }],
+    scope: 'Academic model for novel vegetable oils, not IP measured production costs',
+    caveat: 'Does not independently verify the specific HVO and diesel cost spread in the team draft.',
+    impactOfGap: 'Use contracted feedstock and facility data for IP decisions.' },
+]

@@ -39,7 +39,7 @@ export const w5 = defineWorkstream({
   assumptions: ['w5-assumption-charger-economics'],
   missingData: [
     'Named sites by tier, operator rights, grid lead time and delivered connection cost',
-    'Fleet orders, candidate-site utilisation and the denominator for the draft’s 14% figure',
+    'Fleet orders, delivered energy, effective charging power and utilisation at candidate sites',
     'Site economics and quantified assumptions for the three demand cases',
     'Verified compatible product supply and unit margins',
   ],

@@ -51,7 +51,7 @@ flowchart LR
 | [W3](https://queenkm.github.io/ip-transition-strategy/#/workstreams/w3) | Refining Solutions | Draft roadmap dated 5 December 2026. Validation pending. |
 | [W4](https://queenkm.github.io/ip-transition-strategy/#/workstreams/w4) | Distribution Current State & Benchmarking | Draft received 2 December 2026. Validation pending. |
 | [W5](https://queenkm.github.io/ip-transition-strategy/#/workstreams/w5) | Distribution Solutions | Draft received 6 December 2026. Validation pending. |
-| [W6](https://queenkm.github.io/ip-transition-strategy/#/workstreams/w6) | Economics, Technology Maturity & Risks | Awaiting team input |
+| [W6](https://queenkm.github.io/ip-transition-strategy/#/workstreams/w6) | Economics, Technology Maturity & Risks | Draft received 7 December 2026. Site economics pending. |
 | [W7](https://queenkm.github.io/ip-transition-strategy/#/workstreams/w7) | Integrated Strategy, Roadmap & Digital Decision Support | In development / available |
 | [W8](https://queenkm.github.io/ip-transition-strategy/#/workstreams/w8) | Executive Summary & Presentation | Awaiting team input |
 
@@ -68,6 +68,8 @@ W2’s draft contributes a refinery peer shortlist and demand and risk hypothese
 | **7–15+ years** | Reassess the refining and distribution portfolio as regulation, technology and demand evolve. |
 
 **Refining solutions.** The W3 draft proposes efficiency and HVO/co-processing first, then SAF, marine biofuels and refinery-use hydrogen. Later options are conditional on case evidence. The draft dates are separate from the integrated roadmap and do not change investment decisions. [W3 draft and open checks](https://queenkm.github.io/ip-transition-strategy/#/workstreams/w3)
+
+**Economics.** The W6 draft proposes a €195–375m initial tranche and a €600–1,010m conditional expansion. Its illustration implies ~183 MWh/year, or 14% of annual nameplate energy for one 150 kW charger; this is not measured utilisation or an investment threshold. [W6 draft and assumptions](https://queenkm.github.io/ip-transition-strategy/#/workstreams/w6)
 
 W3, W5 and W6 own the proposed technical choices and investment evidence. The portfolio records unavailable CAPEX, OPEX, ROI, NPV, payback, margin, hurdle rate and demand sensitivity as **No data**. [Integrated value chain](https://queenkm.github.io/ip-transition-strategy/#/strategy/value-chain) · [Integrated roadmap](https://queenkm.github.io/ip-transition-strategy/#/strategy/roadmap) · [Economics workstream](https://queenkm.github.io/ip-transition-strategy/#/workstreams/w6)
 
