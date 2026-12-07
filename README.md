@@ -48,7 +48,7 @@ flowchart LR
 | --- | --- | --- |
 | [W1](https://queenkm.github.io/ip-transition-strategy/#/workstreams/w1) | Regulation, Market & Demand | Supporting outline received. Formal input pending. |
 | [W2](https://queenkm.github.io/ip-transition-strategy/#/workstreams/w2) | Refining Current State & Benchmarking | Draft received 6 December 2026. Validation pending. |
-| [W3](https://queenkm.github.io/ip-transition-strategy/#/workstreams/w3) | Refining Solutions | Awaiting team input |
+| [W3](https://queenkm.github.io/ip-transition-strategy/#/workstreams/w3) | Refining Solutions | Draft roadmap dated 5 December 2026. Validation pending. |
 | [W4](https://queenkm.github.io/ip-transition-strategy/#/workstreams/w4) | Distribution Current State & Benchmarking | Draft received 2 December 2026. Validation pending. |
 | [W5](https://queenkm.github.io/ip-transition-strategy/#/workstreams/w5) | Distribution Solutions | Draft received 6 December 2026. Validation pending. |
 | [W6](https://queenkm.github.io/ip-transition-strategy/#/workstreams/w6) | Economics, Technology Maturity & Risks | Awaiting team input |
@@ -66,6 +66,8 @@ W2’s draft contributes a refinery peer shortlist and demand and risk hypothese
 | **0–3 years** | Establish the baseline, confirm candidate sites and compatible fleets, and define the evidence needed for pilots. |
 | **3–7 years** | Consider replication after pilots demonstrate demand, reliability and viable economics. |
 | **7–15+ years** | Reassess the refining and distribution portfolio as regulation, technology and demand evolve. |
+
+**Refining solutions.** The W3 draft proposes efficiency and HVO/co-processing first, then SAF, marine biofuels and refinery-use hydrogen. Later options are conditional on case evidence. The draft dates are separate from the integrated roadmap and do not change investment decisions. [W3 draft and open checks](https://queenkm.github.io/ip-transition-strategy/#/workstreams/w3)
 
 W3, W5 and W6 own the proposed technical choices and investment evidence. The portfolio records unavailable CAPEX, OPEX, ROI, NPV, payback, margin, hurdle rate and demand sensitivity as **No data**. [Integrated value chain](https://queenkm.github.io/ip-transition-strategy/#/strategy/value-chain) · [Integrated roadmap](https://queenkm.github.io/ip-transition-strategy/#/strategy/roadmap) · [Economics workstream](https://queenkm.github.io/ip-transition-strategy/#/workstreams/w6)
 

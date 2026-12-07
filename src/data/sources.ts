@@ -4,6 +4,7 @@ import { lectureSources } from './submissions/lecture-updates'
 import { w1Sources } from './submissions/w1-regulatory-evidence'
 import { w4Sources } from './submissions/w4-distribution-evidence'
 import { w2w5Sources } from './submissions/w2-w5-team-evidence'
+import { w3Sources } from './submissions/w3-team-evidence'
 
 export const evidenceCheckedOn = '2026-11-26'
 export const lecture3CheckedOn = '2026-11-27'
@@ -276,5 +277,6 @@ export const sources: readonly SourceDocument[] = [
   ...w1Sources,
   ...w4Sources,
   ...w2w5Sources,
+  ...w3Sources,
   ...ip2025Sources,
 ]
