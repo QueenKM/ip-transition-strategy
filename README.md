@@ -24,7 +24,7 @@ These are proposed choices for the group strategy. The figures describe IP’s r
 
 ## Challenge and presentation
 
-The course brief calls for a **group PowerPoint presentation** and a **one-page executive summary** on IP’s long-term sustainability strategy. Use the strategy brief for the main argument, with the workstream evidence and decision gate available as technical annexes. The group’s speaking allocation, presentation duration and slide count remain provisional. Confirm executive-summary submission and speaking arrangements with the course team. [Course brief and assessment criteria](https://queenkm.github.io/ip-transition-strategy/#/strategy/evidence?tab=evidence&focus=E01) · [Presentation workstream](https://queenkm.github.io/ip-transition-strategy/#/workstreams/w8)
+The course brief calls for a **group PowerPoint presentation** and a **one-page executive summary** on IP’s long-term sustainability strategy. Use the strategy brief for the main argument, with the workstream evidence and decision gate available as technical annexes. This presentation build follows the final group deck: slides 17–18 explain the two choices, slide 19 shows the HVO decision review, and slide 20 supplies the executive summary. The demo remains illustrative and investment approval remains human. [Course brief and assessment criteria](https://queenkm.github.io/ip-transition-strategy/#/strategy/evidence?tab=evidence&focus=E01) · [Presentation workstream](https://queenkm.github.io/ip-transition-strategy/#/workstreams/w8)
 
 1. **External change.** Identify the regulation, demand shift or competitive change that matters for IP. Cite its date, market and scope.
 2. **Strategic response.** Explain how the recommended choice would work across refining and distribution. Describe the proposed 10–15-year position and use the initial 0–3 years to establish evidence through bounded pilots.
@@ -42,7 +42,7 @@ flowchart LR
   D --> E["Service prototype and decision evidence"]
 ```
 
-[Workstream readiness](https://queenkm.github.io/ip-transition-strategy/#/workstreams) tracks received material, review status and outstanding inputs. W7 connects the group evidence to the strategy, roadmap and prototype. W8 collects the final recommendation, one-page summary and approved presentation storyline.
+[Workstream readiness](https://queenkm.github.io/ip-transition-strategy/#/workstreams) tracks received material, review status and outstanding inputs. W7 connects the group evidence to the strategy, roadmap and prototype. W8 records the final deck’s recommendation, executive summary and demo cue.
 
 | Workstream | Scope | Input status |
 | --- | --- | --- |
@@ -53,7 +53,7 @@ flowchart LR
 | [W5](https://queenkm.github.io/ip-transition-strategy/#/workstreams/w5) | Distribution Solutions | Draft received 6 December 2026. Validation pending. |
 | [W6](https://queenkm.github.io/ip-transition-strategy/#/workstreams/w6) | Economics, Technology Maturity & Risks | Draft received 7 December 2026. Site economics pending. |
 | [W7](https://queenkm.github.io/ip-transition-strategy/#/workstreams/w7) | Integrated Strategy, Roadmap & Digital Decision Support | In development / available |
-| [W8](https://queenkm.github.io/ip-transition-strategy/#/workstreams/w8) | Executive Summary & Presentation | Awaiting team input |
+| [W8](https://queenkm.github.io/ip-transition-strategy/#/workstreams/w8) | Executive Summary & Presentation | Final deck summary and demo cue integrated. |
 
 **Distribution evidence.** The received W4 draft frames the network and competitor comparison. Separately, IP’s FY2025 report records **4,575 points of sale** across IP, IPlanet and affiliated partners. Candidate-site demand, site rights, grid availability and economics remain **No data**. [Distribution workstream and supporting sources](https://queenkm.github.io/ip-transition-strategy/#/workstreams/w4)
 

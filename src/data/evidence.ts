@@ -7,6 +7,7 @@ import { w4Evidence } from './submissions/w4-distribution-evidence'
 import { w2w5Evidence } from './submissions/w2-w5-team-evidence'
 import { w3Evidence } from './submissions/w3-team-evidence'
 import { w6Evidence } from './submissions/w6-team-evidence'
+import { w8Evidence } from './submissions/w8-presentation-evidence'
 
 const documented = {
   status: 'Available',
@@ -333,5 +334,6 @@ export const evidence: readonly EvidenceItem[] = [
   ...w2w5Evidence,
   ...w3Evidence,
   ...w6Evidence,
+  ...w8Evidence,
   ...ip2025Evidence,
 ]
