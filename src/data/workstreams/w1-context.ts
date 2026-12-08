@@ -18,6 +18,7 @@ export const w1 = defineWorkstream({
     { kind: 'evidence', id: 'w1-public-afir-roles' },
     { kind: 'evidence', id: 'w1-public-biofuel-eligibility' },
     { kind: 'evidence', id: 'w1-public-traceability' },
+    { kind: 'evidence', id: 'w1-public-maritime-scope' },
   ],
   unresolvedQuestions: [
     "Who owns and has approved the supporting regulatory outline for use as a Workstream 1 conclusion?",
@@ -29,7 +30,7 @@ export const w1 = defineWorkstream({
       id: "regulation",
       title: "Regulatory conclusions",
       description: "Identify binding requirements and decision implications.",
-      publicContext: "Primary sources establish separate renewable transport and industrial hydrogen accounting rules and fuel traceability requirements. AFIR distinguishes Member State corridor targets from public infrastructure duties. Lecture 3 distinguishes installation-level EU ETS from upstream ETS2. Applicability by IP entity, product and site requires case-level evidence.",
+      publicContext: "Primary sources establish separate renewable transport and industrial hydrogen accounting rules and fuel traceability requirements. AFIR distinguishes Member State corridor targets from public infrastructure duties. Lecture 3 distinguishes installation-level EU ETS from upstream ETS2. FuelEU Maritime separates ship energy-intensity limits from at-berth shore-power duties. Applicability by IP entity, product and site requires case-level evidence.",
       evidenceIds: [
         "E02",
         "E03",
@@ -39,7 +40,8 @@ export const w1 = defineWorkstream({
         "w1-public-industrial-rfnbo",
         "w1-public-afir-roles",
         "w1-public-biofuel-eligibility",
-        "w1-public-traceability"
+        "w1-public-traceability",
+        "w1-public-maritime-scope"
       ]
     },
     {
@@ -47,7 +49,7 @@ export const w1 = defineWorkstream({
       title: "Supporting regulatory outline",
       description: "Confirm whether the outline forms part of the formal Workstream 1 submission.",
       publicContext: "Supporting material received on 2 December 2026. Formal workstream attribution and approved case conclusions are No data.",
-      evidenceIds: ["w1-regulatory-outline-intake"]
+      evidenceIds: ["w1-regulatory-outline-intake", "w1-public-maritime-scope"]
     },
     {
       id: "market",
